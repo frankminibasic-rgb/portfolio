@@ -176,6 +176,7 @@ $('#study').addEventListener('click',e=>{
  if(!btn||brand===btn.dataset.brand)return;
  brand=btn.dataset.brand;
  $('#study').innerHTML=mesaGallery();
+ $('#details').scrollTop=0;
  history.replaceState(null,'','#project-'+brand);
  $('#study [aria-pressed="true"]').focus({preventScroll:true});
 });
