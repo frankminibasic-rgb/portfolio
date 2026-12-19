@@ -556,26 +556,50 @@ html[lang=en] .dual-track.linked .whole-grid>div:after{content:'End of page'}
 .dual-track.linked{container-type:size;height:62dvh}
 .dual-track.linked .whole-grid>div:last-child{position:sticky;top:calc(100cqh - 484.98cqw - 112px)}
 
-/* EUROX campaign ads: equal square thumbnails, click to enlarge */
-.ads{margin:26px 0 12px;border-top:1px solid var(--line);padding-top:24px}
-.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.ad-card{display:grid;place-items:center;aspect-ratio:1;margin:0;min-width:0;padding:8px;border:1px solid #ddd3bf;border-radius:8px;background:#f3eee2;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s,border-color .2s}
-.ad-card img{width:100%;height:100%;object-fit:contain;border-radius:4px}
-.ad-card:hover,.ad-card:focus-visible{transform:translateY(-2px);border-color:#c9b688;box-shadow:0 10px 22px -12px #3a2a15aa}
-@media(max-width:560px){
- .ad-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .ad-card{padding:5px;border-radius:6px}
+/* EUROX campaign ads: grouped gallery at natural proportions, click to enlarge */
+.ads{margin:26px 0 10px;border-top:1px solid var(--line);padding-top:4px}
+.ad-set{padding-top:24px}
+.ad-set h4{display:flex;align-items:center;gap:12px;margin:0 0 13px;font-size:15px;font-weight:720;letter-spacing:-.01em;color:var(--ink)}
+.ad-set h4 i{flex:1;height:1px;background:var(--line)}
+.ad-set h4 small{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--soft);white-space:nowrap}
+.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ad-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ad-flow{columns:3;column-gap:12px}
+.ad-flow .ad-card{break-inside:avoid;margin:0 0 12px;width:100%}
+.ad-card{position:relative;display:block;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:#e9e1d2;box-shadow:0 14px 28px -22px #2c1f11c9;transition:box-shadow .3s}
+.ad-card img{display:block;width:100%;height:auto;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.ad-card:hover img,.ad-card:focus-visible img{transform:scale(1.035)}
+.ad-card:hover,.ad-card:focus-visible{box-shadow:0 20px 34px -20px #2c1f11e0}
+@media(max-width:620px){
+ .ad-set{padding-top:20px}
+ .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ad-flow{columns:2;column-gap:10px}
+ .ad-flow .ad-card{margin-bottom:10px}
+ .ad-card{border-radius:7px}
 }
-@media(max-width:340px){
- .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Lightbox for the campaign ads */
+.ad-viewer{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0;padding:0;border:0;background:transparent!important;overflow:hidden;cursor:default}
+.ad-viewer::backdrop{background:#14100cf5}
+.ad-viewer[open]{display:grid;place-items:center}
+.ad-viewer img{display:block;max-width:min(90vw,1500px);max-height:82dvh;width:auto;height:auto;border-radius:6px;box-shadow:0 30px 90px #000c;cursor:default}
+.ad-viewer button{position:fixed;z-index:1;display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff30;border-radius:50%;background:#ffffff16;color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.ad-viewer button:hover,.ad-viewer button:focus-visible{background:#ffffff33}
+.ad-viewer .ad-close{top:18px;right:18px}
+.ad-viewer .ad-nav{top:50%;transform:translateY(-50%)}
+.ad-viewer .ad-nav:hover{transform:translateY(-50%) scale(1.06)}
+.ad-viewer .ad-nav.prev{left:18px}
+.ad-viewer .ad-nav.prev svg{transform:rotate(180deg)}
+.ad-viewer .ad-nav.next{right:18px}
+.ad-viewer .ad-meta{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;margin:0;padding:7px 16px;border-radius:22px;background:#00000073;color:#fff;font-size:13px;letter-spacing:.03em;white-space:nowrap;backdrop-filter:blur(8px)}
+.ad-viewer .ad-meta b{color:#ffe294;font-weight:720;font-variant-numeric:tabular-nums}
+@media(max-width:620px){
+ .ad-viewer img{max-width:94vw;max-height:76dvh}
+ .ad-viewer button{width:42px;height:42px}
+ .ad-viewer .ad-close{top:12px;right:12px}
+ .ad-viewer .ad-nav.prev{left:10px}
+ .ad-viewer .ad-nav.next{right:10px}
+ .ad-viewer .ad-meta{bottom:14px;font-size:12px}
 }
-/* Enlarged ad viewer (nested dialog, sits above the project dialog) */
-.ad-viewer{width:auto!important;max-width:94vw!important;max-height:92dvh!important;background:transparent!important;padding:0!important;overflow:visible;cursor:zoom-out}
-.ad-viewer::backdrop{background:#18130df2}
-.ad-viewer[open]{display:block}
-.ad-viewer img{display:block;max-width:92vw;max-height:86dvh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px #000a}
-.ad-viewer button{position:fixed;top:16px;right:16px;width:44px;height:44px;border:1px solid #fff5;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer}
-.ad-viewer button:hover{background:#ffffff40}
 
 .design-first{display:grid;grid-template-columns:42% 53%;align-items:center;gap:5%;padding:12px 0 38px;border-bottom:1px solid #c6b89e}
 .design-first strong{font-size:clamp(34px,4vw,64px);line-height:1.1;letter-spacing:-.055em}
@@ -588,3 +612,5 @@ html[lang=en] .dual-track.linked .whole-grid>div:after{content:'End of page'}
 .design-stage{position:relative}.design-stage>div{position:absolute;left:5%;width:39%;top:50%;transform:translateY(-50%)}.design-stage strong{font-size:clamp(23px,2vw,32px)}#study .design-stage p{margin:10px 0 0;line-height:1.75}@media(max-width:760px){.design-stage>div{position:static;transform:none;padding:18px;width:auto}}
 
 #besser-redesign{scroll-margin-top:98px}
+
+.roof-case .layer-diagram{max-width:590px}

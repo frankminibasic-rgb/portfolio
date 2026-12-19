@@ -149,25 +149,53 @@ function language(value){
 }
 $$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
 language('th');
+const channelOf=a=>/^(banner|fb|cny)-/.test(a.file)?a.file.split('-')[0]:'product';
+const adChannels={product:['แคมเปญสินค้า','Product campaigns'],banner:['เว็บไซต์','Website banners'],fb:['โฆษณา Facebook','Facebook ads'],cny:['ตรุษจีน 2021','Chinese New Year 2021']};
 function euroxGallery(){
-  const cards=euroxAds.map((a,i)=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/eurox/thumb/'+a.file+'.webp" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>').join('');
-  return '<section class="ads" aria-label="'+tr('โฆษณาแคมเปญ EUROX','EUROX campaign ads')+'"><div class="ad-grid">'+cards+'</div></section>';
+  const sets=[
+    {key:'product',layout:'ad-grid'},
+    {key:'banner',layout:'ad-grid'},
+    {key:'fb',layout:'ad-flow'},
+    {key:'cny',layout:'ad-flow'}
+  ];
+  return '<section class="ads" aria-label="'+tr('ภาพงานโฆษณา EUROX','EUROX advertising work')+'">'+sets.map(s=>{
+    const items=euroxAds.map((a,i)=>({a,i})).filter(o=>channelOf(o.a)===s.key);
+    const cards=items.map(({a,i})=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/eurox/thumb/'+a.file+'.webp" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>').join('');
+    const layout=s.layout==='ad-flow'&&items.length<3?'ad-grid two':s.layout;
+    return '<div class="ad-set"><h4><span>'+tr(adChannels[s.key][0],adChannels[s.key][1])+'</span><i></i><small>'+items.length+' '+tr('ภาพ','ads')+'</small></h4><div class="'+layout+'">'+cards+'</div></div>';
+  }).join('')+'</section>';
 }
-let adViewer;
+let adViewer,adAt=0;
+function paintAd(){
+  const a=euroxAds[adAt];if(!a||!adViewer)return;
+  const img=adViewer.querySelector('img');
+  img.src='assets/eurox/'+a.file;img.width=a.w;img.height=a.h;img.alt=tr(a.altTh,a.altEn);
+  const key=channelOf(a);
+  adViewer.querySelector('.ad-meta span').textContent=tr(adChannels[key][0],adChannels[key][1]);
+  adViewer.querySelector('.ad-meta b').textContent=(adAt+1)+' / '+euroxAds.length;
+}
+function stepAd(n){adAt=(adAt+n+euroxAds.length)%euroxAds.length;paintAd()}
 function openAd(i){
-  const a=euroxAds[i];
-  if(!a)return;
+  if(!euroxAds[i])return;
+  adAt=i;
   if(!adViewer){
     adViewer=document.createElement('dialog');
     adViewer.className='ad-viewer';
-    adViewer.innerHTML='<img alt=""><button type="button" aria-label="ปิด / Close"><svg aria-hidden="true"><use href="#close"/></svg></button>';
-    adViewer.addEventListener('click',e=>{if(e.target===adViewer||e.target.closest('button'))adViewer.close()});
+    adViewer.innerHTML='<img alt=""><button type="button" class="ad-close" data-act="close" aria-label="ปิด / Close"><svg aria-hidden="true"><use href="#close"/></svg></button><button type="button" class="ad-nav prev" data-act="prev" aria-label="ก่อนหน้า / Previous"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="ad-nav next" data-act="next" aria-label="ถัดไป / Next"><svg aria-hidden="true"><use href="#arrow"/></svg></button><p class="ad-meta" aria-live="polite"><span></span><b></b></p>';
+    adViewer.addEventListener('click',e=>{
+      const btn=e.target.closest('button');
+      if(btn){const act=btn.dataset.act;if(act==='prev')stepAd(-1);else if(act==='next')stepAd(1);else adViewer.close()}
+      else if(e.target===adViewer)adViewer.close();
+    });
+    adViewer.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'){e.preventDefault();stepAd(-1)}
+      else if(e.key==='ArrowRight'){e.preventDefault();stepAd(1)}
+    });
     document.body.append(adViewer);
   }
-  const img=adViewer.querySelector('img');
-  img.src='assets/eurox/'+a.file;img.width=a.w;img.height=a.h;img.alt=tr(a.altTh,a.altEn);
   adViewer.setAttribute('aria-label',tr('ภาพโฆษณา EUROX','EUROX ad'));
-  adViewer.showModal();
+  paintAd();
+  if(!adViewer.open)adViewer.showModal();
 }
 document.addEventListener('click',e=>{const card=e.target.closest&&e.target.closest('.ad-card');if(card)openAd(+card.dataset.ad)});
 function show(w){
