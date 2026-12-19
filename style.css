@@ -640,3 +640,12 @@ html[lang=en] .dual-track.linked .whole-grid>div:after{content:'End of page'}
 .ad-era b{font-size:13px;font-weight:720;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--paper)}
 .ad-era small{flex-basis:100%;font-size:13px;color:var(--soft)}
 @media(max-width:760px){.ad-timeline{gap:8px 20px;padding:12px 14px}.ad-era{margin-top:28px}.ad-era span{font-size:19px}}
+
+.brand-picker{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.brand-picker button{display:flex;gap:14px;align-items:center;text-align:left;padding:9px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.brand-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+.brand-picker img{width:28%;border-radius:5px}
+.brand-picker small{display:block;font-weight:400;opacity:.8}
+.ad-grid.passes{grid-template-columns:1fr 1.5fr}
+.passes .ad-card:first-child{grid-row:span 2}
+@media(max-width:620px){.brand-picker button{display:block;font-size:13px}.brand-picker img{display:block;width:100%;margin-bottom:7px}.ad-grid.passes{grid-template-columns:1fr}}

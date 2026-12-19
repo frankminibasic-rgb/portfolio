@@ -28,9 +28,9 @@ const works = [
     en:'A personal project to sharpen digital colour and brushwork through three portrait studies of original artworks.'
   },
   {
-    name:'JUST ME BAR', type:'Social Media Design · Freelance', categories:[2], pages:['justme'], crop:[],
-    th:'ออกแบบโพสต์ให้ JUST ME BAR ในฐานะฟรีแลนซ์ ใช้ตัวอักษรแบบตัดแปะและสีประจำตัวศิลปินบนโปสเตอร์ดนตรีสด ส่วนโพสต์อาหารและเครื่องดื่มใช้ภาพเมนูขนาดใหญ่คู่กับสีม่วงและเหลืองของร้าน',
-    en:'Freelance social graphics for JUST ME BAR. Cutout lettering and a different colour for each act tie the live music posters together. The food and drink posts pair close-up photography with the bar’s purple and yellow palette.'
+    name:'Freelance Projects — คุณเมษา', type:'Event & Social Media Design', categories:[2,4], pages:['mesa'], crop:[],
+    th:'งานออกแบบร่วมกับคุณเมษา ตั้งแต่โปสเตอร์และบัตรเข้างาน Camping Club Thailand Festival ไปจนถึงภาพโปรโมตศิลปินและเมนูของ JUST ME BAR',
+    en:'Freelance work with Khun Mesa, from festival posters and tickets for Camping Club Thailand to live music and menu graphics for JUST ME BAR.'
   },
   {
     name:'EUROX Campaigns', type:'Packaging, Web Banners & Social Media', categories:[2,4], pages:[6,8,9,16], crop:[1400,80,235,1272,820],
@@ -285,4 +285,16 @@ const justMeAds = [
   {"file":"bucket.webp","w":1200,"h":1200,"altTh":"JUST ME Bucket 1 แถม 1","altEn":"JUST ME Bucket two-for-one","group":"drink"},
   {"file":"lady.webp","w":1200,"h":1200,"altTh":"เลดี้ไนท์วันพุธ","altEn":"Wednesday Lady Night","group":"drink"},
   {"file":"six.webp","w":1000,"h":1000,"altTh":"โปรน้อนเสือ 6 กระป๋อง","altEn":"Six-can special","group":"drink"}
+];
+
+const campAds = [
+  {"file":"early.webp","w":1200,"h":1200,"altTh":"โปสเตอร์ Early Bird สองวันสุดท้าย","altEn":"Early Bird countdown poster","group":"poster"},
+  {"file":"extend.webp","w":1202,"h":1200,"altTh":"ประกาศขยายเวลาลงทะเบียน","altEn":"Registration extension","group":"poster"},
+  {"file":"agenda.webp","w":1200,"h":1557,"altTh":"กำหนดการและตารางคอนเสิร์ต","altEn":"Event schedule and concert lineup","group":"admission"},
+  {"file":"pass.webp","w":2362,"h":1024,"altTh":"บัตรเข้างาน 1,499 บาท","altEn":"Festival ticket THB 1,499","group":"admission"},
+  {"file":"day.webp","w":2362,"h":1024,"altTh":"บัตรไปกลับ 399 บาท","altEn":"Day ticket THB 399","group":"admission"},
+  {"file":"like.webp","w":1200,"h":1200,"altTh":"กิจกรรมกดไลก์ลุ้นบัตรและโคมไฟ","altEn":"Ticket and lantern giveaway","group":"prizes"},
+  {"file":"morning.webp","w":1202,"h":1202,"altTh":"เสาตะเกียง Morning Camp","altEn":"Morning Camp lantern stands","group":"prizes"},
+  {"file":"koon.webp","w":1202,"h":1202,"altTh":"ผ้าปูพื้น Camp Koon","altEn":"Camp Koon mats","group":"prizes"},
+  {"file":"acamp.webp","w":1202,"h":1202,"altTh":"ชุดไฟและโคมไฟ ACAMP","altEn":"ACAMP lighting sets","group":"prizes"}
 ];
