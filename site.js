@@ -20,8 +20,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')step(-1);
 });
 const pick=n=>works.find(w=>w.pages[0]===n);
-const featured=['besser',7,6,16,13].map(pick);
-const years={6:'2020–2021',13:'2023'};
+const featured=['besser',7,6,13].map(pick);
+const years={6:'2020–2021, 2025–2026',13:'2023'};
 const blurbs={6:['แบนเนอร์และโฆษณา Facebook สำหรับเครื่องมือช่าง แยกภาพสาธิตการใช้งานออกจากภาพโปรโมชันราคา','Web banners and Facebook ads that separate product demos from price promotions'],13:['อินโฟกราฟิกช่วยเลือกสินค้าเกษตร เทียบชนิดหญ้า ใบมีด และรุ่นปั๊มน้ำในภาพเดียว','Infographics that help customers compare grass types, blades and pump models at a glance']};
 const framed=(n,ref,x,y,width,height,label)=>'<span class="fit" style="width:'+Math.min(90,86*(width/height)/1.5).toFixed(1)+'%">'+detail(n,ref,x,y,width,height,label)+'</span>';
 function detail(n,ref,x,y,width,height,label){
@@ -149,20 +149,32 @@ function language(value){
 }
 $$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
 language('th');
-const channelOf=a=>/^(banner|fb|cny)-/.test(a.file)?a.file.split('-')[0]:'product';
-const adChannels={product:['แคมเปญสินค้า','Product campaigns'],banner:['เว็บไซต์','Website banners'],fb:['โฆษณา Facebook','Facebook ads'],cny:['ตรุษจีน 2021','Chinese New Year 2021']};
+const adGroupOf={'campaign-117.webp':'bannerNew','banner-11-midyear-sale.webp':'bannerNew','campaign-166.webp':'content','campaign-152.webp':'spec'};
+const channelOf=a=>adGroupOf[a.file]||({banner:'banner',fb:'fb',cny:'cny',sp:'spec',pr:'promo',ct:'content',pk:'pack'})[a.file.split('-')[0]]||'product';
+const adChannels={product:['แคมเปญสินค้า','Product campaigns'],spec:['โฆษณาสเปกสินค้า','Spec-led product ads'],promo:['โปรโมชันและการ์ดราคา','Promotions and price cards'],content:['คอนเทนต์ให้ความรู้','Educational content'],banner:['แบนเนอร์เว็บไซต์','Website banners'],bannerNew:['แบนเนอร์เว็บไซต์','Website banners'],pack:['บรรจุภัณฑ์','Packaging'],fb:['โฆษณา Facebook','Facebook ads'],cny:['ตรุษจีน 2021','Chinese New Year 2021']};
 function euroxGallery(){
+  const eras={free:[tr('2568–2569','2025–2026'),tr('ฟรีแลนซ์','Freelance'),tr('รับงานออกแบบให้ EUROX แบบฟรีแลนซ์','Freelance design work for EUROX')],office:[tr('2563–2564','2020–2021'),tr('งานประจำ','Full-time'),tr('ช่วงทำงานประจำ งานบรรจุภัณฑ์ แบนเนอร์ และโฆษณาออนไลน์','Packaging, banners and online ads from my full-time role')]};
   const sets=[
-    {key:'product',layout:'ad-grid'},
-    {key:'banner',layout:'ad-grid'},
-    {key:'fb',layout:'ad-flow'},
-    {key:'cny',layout:'ad-flow'}
+    {key:'product',layout:'ad-grid',era:'free'},
+    {key:'spec',layout:'ad-grid four',era:'free'},
+    {key:'promo',layout:'ad-grid',era:'free'},
+    {key:'content',layout:'ad-grid',era:'free'},
+    {key:'bannerNew',layout:'ad-rows keep',rows:[[0,2]],era:'free'},
+    {key:'pack',layout:'ad-grid',era:'office'},
+    {key:'banner',layout:'ad-rows keep',rows:[[0,3]],era:'office'},
+    {key:'fb',layout:'ad-rows keep',rows:[[0,3],[3,6]],era:'office'},
+    {key:'cny',layout:'ad-rows keep',rows:[[0,3],[3,6]],era:'office'}
   ];
-  return '<section class="ads" aria-label="'+tr('ภาพงานโฆษณา EUROX','EUROX advertising work')+'">'+sets.map(s=>{
+  const eraCount=e=>euroxAds.filter(a=>sets.some(s=>s.era===e&&s.key===channelOf(a))).length;
+  const timeline='<ol class="ad-timeline">'+['free','office'].map(e=>'<li><b>'+eras[e][0]+'</b><span>'+eras[e][1]+' · '+eraCount(e)+' '+tr('ชิ้น','pieces')+'</span></li>').join('')+'</ol>';
+  let lastEra='';
+  return '<section class="ads" aria-label="'+tr('ภาพงานโฆษณา EUROX','EUROX advertising work')+'">'+timeline+sets.map(s=>{
     const items=euroxAds.map((a,i)=>({a,i})).filter(o=>channelOf(o.a)===s.key);
-    const cards=items.map(({a,i})=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/eurox/thumb/'+a.file+'.webp" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>').join('');
-    const layout=s.layout==='ad-flow'&&items.length<3?'ad-grid two':s.layout;
-    return '<div class="ad-set"><h4><span>'+tr(adChannels[s.key][0],adChannels[s.key][1])+'</span><i></i><small>'+items.length+' '+tr('ภาพ','ads')+'</small></h4><div class="'+layout+'">'+cards+'</div></div>';
+    const card=({a,i})=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"'+(s.rows?' style="flex-grow:'+(a.w/a.h).toFixed(3)+'"':'')+'><img src="assets/eurox/thumb/'+a.file+'.webp" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>';
+    const cards=s.rows?s.rows.map(([from,to])=>'<div class="ad-row">'+items.slice(from,to).map(card).join('')+'</div>').join(''):items.map(card).join('');
+    const layout=(s.layout==='ad-flow'&&items.length<3?'ad-grid two':s.layout)+(items.length===3&&s.layout==='ad-grid'?' trio':'');
+    const eraHead=s.era!==lastEra?(lastEra=s.era,'<div class="ad-era"><span>'+eras[s.era][0]+'</span><b>'+eras[s.era][1]+'</b><small>'+eras[s.era][2]+'</small></div>'):'';
+    return eraHead+'<div class="ad-set"><h4><span>'+tr(adChannels[s.key][0],adChannels[s.key][1])+'</span><i></i><small>'+items.length+' '+tr('ภาพ','ads')+'</small></h4><div class="'+layout+'">'+cards+'</div></div>';
   }).join('')+'</section>';
 }
 let adViewer,adAt=0;
