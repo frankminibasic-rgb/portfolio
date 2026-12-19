@@ -74,7 +74,7 @@ const works = [
   }
 ];
 const cover = { name:'Portfolio', type:'Cover Illustration', pages:[1],
-  th:'ภาพคลื่นจากปกพอร์ตโฟลิโอต้นฉบับบน Behance', en:'The wave illustration from my original Behance portfolio cover.' };
+  th:'ภาพคลื่นจากปกพอร์ตโฟลิโอต้นฉบับ', en:'The wave illustration from my original portfolio cover.' };
 // Individual ads cropped from the EUROX sheets: website banners (6.webp),
 // Facebook ads (8.webp) and Chinese New Year SUPER SALE (9.webp).
 const euroxArchive = [
