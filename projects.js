@@ -28,9 +28,9 @@ const works = [
     en:'A personal project to sharpen digital colour and brushwork through three portrait studies of original artworks.'
   },
   {
-    name:'Freelance Projects — คุณเมษา', type:'Event & Social Media Design', categories:[2,4], pages:['mesa'], crop:[],
-    th:'งานออกแบบร่วมกับคุณเมษา ตั้งแต่โปสเตอร์และบัตรเข้างาน Camping Club Thailand Festival ไปจนถึงภาพโปรโมตศิลปินและเมนูของ JUST ME BAR',
-    en:'Freelance work with Khun Mesa, from festival posters and tickets for Camping Club Thailand to live music and menu graphics for JUST ME BAR.'
+    name:'Freelance Projects', type:'Event & Social Media Design', categories:[2,4], pages:['mesa'], crop:[],
+    th:'ก.ค.–ต.ค. 2567 ออกแบบโปสเตอร์และบัตรเข้างาน Camping Club Thailand Festival ส่วนช่วง ก.พ.–มี.ค. 2568 ออกแบบโพสต์แนะนำศิลปิน เมนูอาหาร และโปรโมชันให้ JUST ME BAR',
+    en:'Designed posters and tickets for Camping Club Thailand Festival (Jul–Oct 2024) and created artist spotlights, menu graphics and promotional posts for JUST ME BAR (Feb–Mar 2025).'
   },
   {
     name:'EUROX Campaigns', type:'Packaging, Web Banners & Social Media', categories:[2,4], pages:[6,8,9,16], crop:[1400,80,235,1272,820],

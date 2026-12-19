@@ -21,7 +21,7 @@ document.addEventListener('keydown',e=>{
 });
 const pick=n=>works.find(w=>w.pages[0]===n);
 const featured=['besser',7,6,'mesa',13].map(pick);
-const years={6:'2020–2021, 2025–2026',13:'2023'};
+const years={mesa:'2024–2025',6:'2020–2021, 2025–2026',13:'2023'};
 const blurbs={6:['แบนเนอร์และโฆษณา Facebook สำหรับเครื่องมือช่าง แยกภาพสาธิตการใช้งานออกจากภาพโปรโมชันราคา','Web banners and Facebook ads that separate product demos from price promotions'],13:['อินโฟกราฟิกช่วยเลือกสินค้าเกษตร เทียบชนิดหญ้า ใบมีด และรุ่นปั๊มน้ำในภาพเดียว','Infographics that help customers compare grass types, blades and pump models at a glance']};
 const framed=(n,ref,x,y,width,height,label)=>'<span class="fit" style="width:'+Math.min(90,86*(width/height)/1.5).toFixed(1)+'%">'+detail(n,ref,x,y,width,height,label)+'</span>';
 function detail(n,ref,x,y,width,height,label){
@@ -157,8 +157,8 @@ const adGroupOf={'campaign-117.webp':'bannerNew','banner-11-midyear-sale.webp':'
 const channelOf=a=>adGroupOf[a.file]||({banner:'banner',fb:'fb',cny:'cny',sp:'spec',pr:'promo',ct:'content',pk:'pack'})[a.file.split('-')[0]]||'product';
 const adChannels={poster:['โปสเตอร์เทศกาล','Festival posters'],admission:['กำหนดการและบัตรเข้างาน','Schedule and tickets'],prizes:['กิจกรรมและของรางวัล','Giveaways and sponsor prizes'],artist:['โปสเตอร์ศิลปิน','Live music posters'],food:['เมนูอาหาร','Food menu'],drink:['โปรโมชันเครื่องดื่ม','Drink promotions'],product:['แคมเปญสินค้า','Product campaigns'],spec:['โฆษณาสเปกสินค้า','Spec-led product ads'],promo:['โปรโมชันและการ์ดราคา','Promotions and price cards'],content:['คอนเทนต์ให้ความรู้','Educational content'],banner:['แบนเนอร์เว็บไซต์','Website banners'],bannerNew:['แบนเนอร์เว็บไซต์','Website banners'],pack:['บรรจุภัณฑ์','Packaging'],fb:['โฆษณา Facebook','Facebook ads'],cny:['ตรุษจีน 2021','Chinese New Year 2021']};
 const mesaBrands={
- camp:{title:'Camping Club Thailand Festival',ads:campAds,groups:['poster','admission','prizes'],desc:['รวมพลคนแคมป์ ครั้งที่ 1 · 1–3 พฤศจิกายน 2567','Camping Club Thailand Festival No. 1 · 1–3 November 2024']},
- justme:{title:'JUST ME BAR',ads:justMeAds,groups:['artist','food','drink'],desc:['ใช้ตัวอักษรตัดแปะและสีที่ต่างกันให้แต่ละวง แล้วจับคู่ภาพอาหารและเครื่องดื่มกับสีม่วงและเหลืองของร้าน','Cutout lettering and a distinct colour for each act, alongside food and drink photography in the bar’s purple and yellow palette.']}
+ camp:{title:'Camping Club Thailand Festival',ads:campAds,groups:['poster','admission','prizes'],desc:['ออกแบบช่วงกรกฎาคม–ตุลาคม 2567 · จัดงานวันที่ 1–3 พฤศจิกายน 2567','Designed July–October 2024 · Festival dates 1–3 November 2024']},
+ justme:{title:'JUST ME BAR',ads:justMeAds,groups:['artist','food','drink'],desc:['ออกแบบช่วงกุมภาพันธ์–มีนาคม 2568 · ใช้ตัวอักษรตัดแปะและสีที่ต่างกันให้แต่ละวง แล้วจับคู่ภาพอาหารและเครื่องดื่มกับสีม่วงและเหลืองของร้าน','Designed February–March 2025 · Cutout lettering and a distinct colour for each act, alongside food and drink photography in the bar’s purple and yellow palette.']}
 };
 let brand='camp';
 const activeAds=()=>current?.pages[0]==='mesa'?mesaBrands[brand].ads:euroxAds;
