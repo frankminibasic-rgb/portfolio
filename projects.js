@@ -77,7 +77,7 @@ const cover = { name:'Portfolio', type:'Cover Illustration', pages:[1],
   th:'ภาพคลื่นจากปกพอร์ตโฟลิโอต้นฉบับบน Behance', en:'The wave illustration from my original Behance portfolio cover.' };
 // Individual ads cropped from the EUROX sheets: website banners (6.webp),
 // Facebook ads (8.webp) and Chinese New Year SUPER SALE (9.webp).
-const euroxAds = [
+const euroxArchive = [
   { file:'drill-12v.jpg', w:1040, h:1040, altTh:'สว่านกระแทกไร้สาย 12V', altEn:'12V cordless impact drill' },
   { file:'redking-f50.jpg', w:1040, h:1040, altTh:'ปืนยิงตะปู RedKING F50 พร้อมเซฟตี้ไกปืน', altEn:'RedKING F50 nail gun with trigger safety' },
   { file:'redking-f30.jpg', w:1040, h:1040, altTh:'ปืนยิงตะปู RedKING XP F30', altEn:'RedKING XP F30 nail gun' },
@@ -210,3 +210,22 @@ const euroxAds = [
     altTh:'เลเซอร์วัดระดับ EL-510 II พร้อมขาตั้งกล้องและตัวรับสัญญาณแถม ราคา 3,590 บาท',
     altEn:'EL-510 II laser level with a free tripod and receiver at ฿3,590' }
 ];
+
+const euroxAds = [
+  'drill-12v.jpg',
+  'campaign-65.webp',
+  'pita-tg112.jpg',
+  'campaign-3.webp',
+  'campaign-117.webp',
+  'redking-f50.jpg',
+  'campaign-5.webp',
+  'campaign-166.webp',
+  'campaign-152.webp',
+  'banner-02-welding-ai.webp',
+  'banner-03-chainsaw-duel.webp',
+  'banner-05-pressure-washer.webp',
+  'fb-04-rotary-hammer.webp',
+  'fb-07-homepro-expo.webp',
+  'cny-01-greeting.webp',
+  'cny-06-laser-level.webp',
+].map(file => euroxArchive.find(ad => ad.file === file));
