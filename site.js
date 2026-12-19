@@ -150,7 +150,7 @@ function language(value){
 $$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
 language('th');
 function euroxGallery(){
-  const cards=euroxAds.map((a,i)=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/eurox/'+a.file+'" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>').join('');
+  const cards=euroxAds.map((a,i)=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/eurox/thumb/'+a.file+'.webp" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>').join('');
   return '<section class="ads" aria-label="'+tr('โฆษณาแคมเปญ EUROX','EUROX campaign ads')+'"><div class="ad-grid">'+cards+'</div></section>';
 }
 let adViewer;
