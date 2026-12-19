@@ -28,6 +28,11 @@ const works = [
     en:'A personal project to sharpen digital colour and brushwork through three portrait studies of original artworks.'
   },
   {
+    name:'JUST ME BAR', type:'Social Media Design · Freelance', categories:[2], pages:['justme'], crop:[],
+    th:'ออกแบบโพสต์ให้ JUST ME BAR ในฐานะฟรีแลนซ์ ใช้ตัวอักษรแบบตัดแปะและสีประจำตัวศิลปินบนโปสเตอร์ดนตรีสด ส่วนโพสต์อาหารและเครื่องดื่มใช้ภาพเมนูขนาดใหญ่คู่กับสีม่วงและเหลืองของร้าน',
+    en:'Freelance social graphics for JUST ME BAR. Cutout lettering and a different colour for each act tie the live music posters together. The food and drink posts pair close-up photography with the bar’s purple and yellow palette.'
+  },
+  {
     name:'EUROX Campaigns', type:'Packaging, Web Banners & Social Media', categories:[2,4], pages:[6,8,9,16], crop:[1400,80,235,1272,820],
     th:'ออกแบบบรรจุภัณฑ์ แบนเนอร์เว็บไซต์ และโฆษณาโซเชียลให้แบรนด์เครื่องมือช่าง EUROX ทั้งช่วงทำงานประจำและงานฟรีแลนซ์ โดยแยกงานสาธิตการใช้งานกับงานโปรโมชันราคาให้ชัด เพื่อให้แต่ละชิ้นตอบเป้าหมายการตลาดของตัวเอง',
     en:'Packaging, website banners and social ads for the EUROX power-tool brand, from my full-time role and later freelance work, keeping product-demo creative separate from price promotions so each piece serves its own marketing goal.'
@@ -268,3 +273,16 @@ const euroxAds = [
   'cny-05-air-compressor.webp',
   'cny-02-dealer-thankyou.webp',
 ].map(file => euroxArchive.find(ad => ad.file === file));
+
+const justMeAds = [
+  {"file":"zom.webp","w":1000,"h":1000,"altTh":"Zom Gyulii","altEn":"Zom Gyulii","group":"artist"},
+  {"file":"yacht.webp","w":1000,"h":1000,"altTh":"7YACHT","altEn":"7YACHT","group":"artist"},
+  {"file":"ikkyu.webp","w":1000,"h":1000,"altTh":"IKKYU","altEn":"IKKYU","group":"artist"},
+  {"file":"venus.webp","w":1000,"h":1000,"altTh":"VENUS","altEn":"VENUS","group":"artist"},
+  {"file":"naem.webp","w":1080,"h":1080,"altTh":"แหนมบอร์ด","altEn":"Naem sharing platter","group":"food"},
+  {"file":"seafood.webp","w":1075,"h":1080,"altTh":"ทะเลกรอบ","altEn":"Crispy seafood","group":"food"},
+  {"file":"chicken.webp","w":1075,"h":1080,"altTh":"เอ็นไก่ทอด","altEn":"Fried chicken cartilage","group":"food"},
+  {"file":"bucket.webp","w":1200,"h":1200,"altTh":"JUST ME Bucket 1 แถม 1","altEn":"JUST ME Bucket two-for-one","group":"drink"},
+  {"file":"lady.webp","w":1200,"h":1200,"altTh":"เลดี้ไนท์วันพุธ","altEn":"Wednesday Lady Night","group":"drink"},
+  {"file":"six.webp","w":1000,"h":1000,"altTh":"โปรน้อนเสือ 6 กระป๋อง","altEn":"Six-can special","group":"drink"}
+];

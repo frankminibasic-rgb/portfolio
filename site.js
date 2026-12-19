@@ -20,7 +20,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')step(-1);
 });
 const pick=n=>works.find(w=>w.pages[0]===n);
-const featured=['besser',7,6,13].map(pick);
+const featured=['besser',7,6,'justme',13].map(pick);
 const years={6:'2020–2021, 2025–2026',13:'2023'};
 const blurbs={6:['แบนเนอร์และโฆษณา Facebook สำหรับเครื่องมือช่าง แยกภาพสาธิตการใช้งานออกจากภาพโปรโมชันราคา','Web banners and Facebook ads that separate product demos from price promotions'],13:['อินโฟกราฟิกช่วยเลือกสินค้าเกษตร เทียบชนิดหญ้า ใบมีด และรุ่นปั๊มน้ำในภาพเดียว','Infographics that help customers compare grass types, blades and pump models at a glance']};
 const framed=(n,ref,x,y,width,height,label)=>'<span class="fit" style="width:'+Math.min(90,86*(width/height)/1.5).toFixed(1)+'%">'+detail(n,ref,x,y,width,height,label)+'</span>';
@@ -85,13 +85,16 @@ const studies={
     [art[1],'ภาพแวนโก๊ะใช้รอยแปรงสั้นตามแนวใบหน้าและเครา ตัดสีส้มกับพื้นหลังสีน้ำเงินอมเขียวเพื่อดึงสายตาไปที่แววตา','In the Van Gogh study, short marks follow the contours of the face and beard. Warm orange against blue-green brings the eyes forward.']
    ]}
 };
+function justMeCover(){
+ return '<span class="ad-cover">'+[0,4,7].map(i=>'<img src="assets/justme/thumb/'+justMeAds[i].file+'" alt="">').join('')+'</span>';
+}
 const euroxCover=()=>'<span class="ad-cover">'+['kv-01-steel-z-drill.webp','kv-05-belt-compressors.webp','campaign-5.webp'].map(f=>{const a=euroxArchive.find(x=>x.file===f);return '<img src="assets/eurox/thumb/'+f+'.webp" alt="'+(a?tr(a.altTh,a.altEn):'EUROX')+'" decoding="async">'}).join('')+'</span>';
 function makeCard(w,asRow){
  const n=w.pages[0],study=studies[n],c=document.createElement('button');
  c.className='project p'+n;
  c.setAttribute('aria-haspopup','dialog');
  const [ref,x,y,width,height]=w.crop;
- const visual=n===6?euroxCover():study?study.visual:height?framed(n,ref,x,y,width,height,w.name):detail(n,ref,x,y,width,width/1.5,w.name);
+ const visual=n==='justme'?justMeCover():n===6?euroxCover():study?study.visual:height?framed(n,ref,x,y,width,height,w.name):detail(n,ref,x,y,width,width/1.5,w.name);
  const blurb=study?study.title:blurbs[n];
  if(asRow){
    c.classList.add('row');
@@ -152,7 +155,14 @@ $$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
 language('th');
 const adGroupOf={'campaign-117.webp':'bannerNew','banner-11-midyear-sale.webp':'bannerNew','campaign-166.webp':'content','campaign-152.webp':'spec'};
 const channelOf=a=>adGroupOf[a.file]||({banner:'banner',fb:'fb',cny:'cny',sp:'spec',pr:'promo',ct:'content',pk:'pack'})[a.file.split('-')[0]]||'product';
-const adChannels={product:['แคมเปญสินค้า','Product campaigns'],spec:['โฆษณาสเปกสินค้า','Spec-led product ads'],promo:['โปรโมชันและการ์ดราคา','Promotions and price cards'],content:['คอนเทนต์ให้ความรู้','Educational content'],banner:['แบนเนอร์เว็บไซต์','Website banners'],bannerNew:['แบนเนอร์เว็บไซต์','Website banners'],pack:['บรรจุภัณฑ์','Packaging'],fb:['โฆษณา Facebook','Facebook ads'],cny:['ตรุษจีน 2021','Chinese New Year 2021']};
+const adChannels={artist:['โปสเตอร์ศิลปิน','Live music posters'],food:['เมนูอาหาร','Food menu'],drink:['โปรโมชันเครื่องดื่ม','Drink promotions'],product:['แคมเปญสินค้า','Product campaigns'],spec:['โฆษณาสเปกสินค้า','Spec-led product ads'],promo:['โปรโมชันและการ์ดราคา','Promotions and price cards'],content:['คอนเทนต์ให้ความรู้','Educational content'],banner:['แบนเนอร์เว็บไซต์','Website banners'],bannerNew:['แบนเนอร์เว็บไซต์','Website banners'],pack:['บรรจุภัณฑ์','Packaging'],fb:['โฆษณา Facebook','Facebook ads'],cny:['ตรุษจีน 2021','Chinese New Year 2021']};
+function justMeGallery(){
+ return '<section class="ads" aria-label="JUST ME BAR">'+['artist','food','drink'].map(key=>{
+  const cards=justMeAds.map((a,i)=>a.group===key?'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/justme/thumb/'+a.file+'" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>':'').filter(Boolean);
+  return '<div class="ad-set"><h4><span>'+tr(...adChannels[key])+'</span><i></i><small>'+cards.length+tr(' ภาพ',' images')+'</small></h4><div class="ad-grid '+(key==='artist'?'four':'trio')+'">'+cards.join('')+'</div></div>';
+ }).join('')+'</section>';
+}
+const activeAds=()=>current?.pages[0]==='justme'?justMeAds:euroxAds;
 function euroxGallery(){
   const eras={free:[tr('2568–2569','2025–2026'),tr('ฟรีแลนซ์','Freelance'),tr('รับงานออกแบบให้ EUROX แบบฟรีแลนซ์','Freelance design work for EUROX')],office:[tr('2563–2564','2020–2021'),tr('งานประจำ','Full-time'),tr('ช่วงทำงานประจำ งานบรรจุภัณฑ์ แบนเนอร์ และโฆษณาออนไลน์','Packaging, banners and online ads from my full-time role')]};
   const sets=[
@@ -180,16 +190,16 @@ function euroxGallery(){
 }
 let adViewer,adAt=0;
 function paintAd(){
-  const a=euroxAds[adAt];if(!a||!adViewer)return;
+  const a=activeAds()[adAt];if(!a||!adViewer)return;
   const img=adViewer.querySelector('img');
-  img.src='assets/eurox/'+a.file;img.width=a.w;img.height=a.h;img.alt=tr(a.altTh,a.altEn);
-  const key=channelOf(a);
+  img.src=(a.group?'assets/justme/':'assets/eurox/')+a.file;img.width=a.w;img.height=a.h;img.alt=tr(a.altTh,a.altEn);
+  const key=a.group||channelOf(a);
   adViewer.querySelector('.ad-meta span').textContent=tr(adChannels[key][0],adChannels[key][1]);
-  adViewer.querySelector('.ad-meta b').textContent=(adAt+1)+' / '+euroxAds.length;
+  adViewer.querySelector('.ad-meta b').textContent=(adAt+1)+' / '+activeAds().length;
 }
-function stepAd(n){adAt=(adAt+n+euroxAds.length)%euroxAds.length;paintAd()}
+function stepAd(n){adAt=(adAt+n+activeAds().length)%activeAds().length;paintAd()}
 function openAd(i){
-  if(!euroxAds[i])return;
+  if(!activeAds()[i])return;
   adAt=i;
   if(!adViewer){
     adViewer=document.createElement('dialog');
@@ -206,7 +216,7 @@ function openAd(i){
     });
     document.body.append(adViewer);
   }
-  adViewer.setAttribute('aria-label',tr('ภาพโฆษณา EUROX','EUROX ad'));
+  adViewer.setAttribute('aria-label',current.name);
   paintAd();
   if(!adViewer.open)adViewer.showModal();
 }
@@ -218,16 +228,17 @@ function show(w){
   $('#project-name').textContent=w.name;
   const study=studies[w.pages[0]];
   const isRoof=w.pages[0]==='besser';
+  const isBar=w.pages[0]==='justme';
   const custom=!isRoof&&study&&study.custom;
   dialog.classList.toggle('roof-case',isRoof);
   dialog.classList.toggle('custom-case',!!custom);
   if(isRoof)mountRoof();
   else if(custom)$('#study').innerHTML=study.custom();
   else $('#study').innerHTML=study?study.sections.map(([image,a,b])=>'<section><p>'+tr(a,b)+'</p>'+image+'</section>').join(''):'';
-  $('#description').hidden=isRoof||!!custom||w.pages[0]===6;
+  $('#description').hidden=isBar||isRoof||!!custom||w.pages[0]===6;
   $('#description').textContent=tr('แผ่นผลงานต้นฉบับ','Original project sheets');
-  if(!study)$('#study').innerHTML='<p>'+w[lang]+'</p>'+(w.pages[0]===6?euroxGallery():'');
-  $('#gallery').replaceChildren(...(custom||isRoof||w.pages[0]===6?[]:w.pages).map((id,i)=>{
+  if(!study)$('#study').innerHTML='<p>'+w[lang]+'</p>'+(isBar?justMeGallery():w.pages[0]===6?euroxGallery():'');
+  $('#gallery').replaceChildren(...(isBar||custom||isRoof||w.pages[0]===6?[]:w.pages).map((id,i)=>{
     const btn=document.createElement('button');
     btn.className='full';
     btn.setAttribute('aria-pressed','false');
