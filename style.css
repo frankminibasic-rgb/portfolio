@@ -415,3 +415,9 @@ h1{letter-spacing:-.066em}
  .email{margin-bottom:18px}
  .reach-links{gap:6px 18px;font-size:14px;margin-bottom:36px}
 }
+
+/* Thai name under the hero heading */
+.name-th{margin:-12px 0 22px -.04em;font-size:clamp(22px,2.1vw,34px);font-weight:600;letter-spacing:0;line-height:1.4;color:#5b4a35}
+html[lang=en] .name-th{display:none}
+@media(max-width:1100px){.name-th{margin:-4px 0 16px -.03em;font-size:23px}}
+@media(max-width:760px){.name-th{margin:0 0 14px -.02em;font-size:20px}}
