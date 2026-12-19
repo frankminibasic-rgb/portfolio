@@ -623,6 +623,12 @@ html[lang=en] .dual-track.linked .whole-grid>div:after{content:'End of page'}
 .ad-grid{align-items:start}
 @media(max-width:760px){.ad-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-rows,.ad-row{gap:10px}.ad-row{flex-direction:column}.ad-row>.ad-card{flex:none}.ad-grid.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ad-rows.keep,.ad-rows.keep .ad-row{gap:8px}.ad-rows.keep .ad-row{flex-direction:row}.ad-rows.keep .ad-row>.ad-card{flex-basis:0;flex-shrink:1}}
 
+/* EUROX Campaigns cover: collage of new ads */
+.p6 .thumb{background:#262c38}
+.thumb>.ad-cover{display:grid;width:100%;height:100%;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.ad-cover img{width:100%;height:100%;object-fit:cover;min-height:0}
+.ad-cover img:first-child{grid-row:1/3}
+
 /* EUROX timeline */
 .ad-timeline{list-style:none;margin:20px 0 4px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 36px;background:#f1ebdd;border-radius:10px}
 .ad-timeline li{position:relative;display:flex;align-items:baseline;gap:10px;padding-left:20px;font-size:14px;color:var(--soft)}

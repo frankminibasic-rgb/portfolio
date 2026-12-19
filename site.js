@@ -85,12 +85,13 @@ const studies={
     [art[1],'ภาพแวนโก๊ะใช้รอยแปรงสั้นตามแนวใบหน้าและเครา ตัดสีส้มกับพื้นหลังสีน้ำเงินอมเขียวเพื่อดึงสายตาไปที่แววตา','In the Van Gogh study, short marks follow the contours of the face and beard. Warm orange against blue-green brings the eyes forward.']
    ]}
 };
+const euroxCover=()=>'<span class="ad-cover">'+['kv-01-steel-z-drill.webp','kv-05-belt-compressors.webp','campaign-5.webp'].map(f=>{const a=euroxArchive.find(x=>x.file===f);return '<img src="assets/eurox/thumb/'+f+'.webp" alt="'+(a?tr(a.altTh,a.altEn):'EUROX')+'" decoding="async">'}).join('')+'</span>';
 function makeCard(w,asRow){
  const n=w.pages[0],study=studies[n],c=document.createElement('button');
  c.className='project p'+n;
  c.setAttribute('aria-haspopup','dialog');
  const [ref,x,y,width,height]=w.crop;
- const visual=study?study.visual:height?framed(n,ref,x,y,width,height,w.name):detail(n,ref,x,y,width,width/1.5,w.name);
+ const visual=n===6?euroxCover():study?study.visual:height?framed(n,ref,x,y,width,height,w.name):detail(n,ref,x,y,width,width/1.5,w.name);
  const blurb=study?study.title:blurbs[n];
  if(asRow){
    c.classList.add('row');
