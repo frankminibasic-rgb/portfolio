@@ -1,0 +1,228 @@
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const src=n=>'assets/'+n+'.webp';
+const menu=$('.menu'), dialog=$('dialog');
+let sequence=works;
+let lang='th', category=-1, visible=works, current;
+const tr=(th,en)=>lang==='th'?th:en;
+const names=$$('[data-en]').map(el=>[el,el.textContent]);
+function setMenu(open){
+  menu.setAttribute('aria-expanded',String(open));
+  $('#menu').classList.toggle('open',open);
+}
+menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}
+  if(!dialog.open||current===cover||$('.zoomed'))return;
+  if(e.key==='ArrowRight')step(1);
+  if(e.key==='ArrowLeft')step(-1);
+});
+const pick=n=>works.find(w=>w.pages[0]===n);
+const featured=['besser',7,6,16,13].map(pick);
+const years={6:'2020–2021',13:'2023'};
+const blurbs={6:['แบนเนอร์และโฆษณา Facebook สำหรับเครื่องมือช่าง แยกภาพสาธิตการใช้งานออกจากภาพโปรโมชันราคา','Web banners and Facebook ads that separate product demos from price promotions'],13:['อินโฟกราฟิกช่วยเลือกสินค้าเกษตร เทียบชนิดหญ้า ใบมีด และรุ่นปั๊มน้ำในภาพเดียว','Infographics that help customers compare grass types, blades and pump models at a glance']};
+const framed=(n,ref,x,y,width,height,label)=>'<span class="fit" style="width:'+Math.min(90,86*(width/height)/1.5).toFixed(1)+'%">'+detail(n,ref,x,y,width,height,label)+'</span>';
+function detail(n,ref,x,y,width,height,label){
+ return '<span class="detail" style="aspect-ratio:'+width+'/'+height+'"><img alt="'+label+'" src="assets/t/'+n+'.webp" decoding="async" style="width:'+ref/width*100+'%;left:'+-x/width*100+'%;top:'+-y/height*100+'%"></span>';
+}
+const home=detail(7,1400,232,231,942,655,'ZmyHome');
+const search=detail(7,1400,232,268,942,353,'ZmyHome search');
+const areas=detail(7,1400,232,623,942,233,'ZmyHome locations');
+const pack=detail(16,1400,71,241,1262,657,'EUROX');
+const saw=detail(16,1400,91,253,416,332,'EUROX CS5800');
+const motor=detail(16,1400,507,251,406,328,'EUROX 21V');
+const cards=detail(3,1400,532,485,868,592,'Seven Sins');
+const set=detail(3,1400,0,370,603,479,'Seven Sins');
+const art=[88,535,979].map((x,i)=>detail(4,1400,x,328,355,441,['Frida Kahlo','Vincent van Gogh','Frida Kahlo in blue'][i]));
+const studies={
+ besser:{year:'APVC BESSER',title:['จากการเทียบสินค้าสู่การคำนวณจำนวนแผ่นหลังคา','From comparing roofing profiles to estimating sheet quantities'],get visual(){return pairDevices()}},
+
+ 7:{
+   year:'2022–2023',
+   title:['ค้นหาบ้านและคอนโดจากงบประมาณหรือทำเล','Finding a home by budget or neighborhood'],
+   visual:'<span class="window">'+home+'</span>',
+   sections:[
+    [search,'โจทย์คือผู้ใช้มีสองแบบ บางคนมีชื่อโครงการในใจ บางคนรู้เพียงงบประมาณ จึงวางช่องค้นหาชื่อโครงการไว้กลางหน้า และออกแบบทางลัดตามงบไว้ด้านล่าง เช่น เช่าคอนโดไม่เกิน 10,000 บาทต่อเดือน หรือซื้อบ้านเดี่ยวไม่เกิน 5 ล้านบาท','Some visitors arrive with a development in mind; others only know their budget. Project and location search sit above a row of price shortcuts, giving both a starting point.'],
+    [areas,'สำหรับผู้ที่ยังไม่ได้เลือกทำเล ออกแบบการ์ดย่านให้มีภาพ ชื่อย่าน และจำนวนประกาศในรูปแบบเดียวกัน เพื่อให้เปรียบเทียบได้ก่อนคลิกดูรายละเอียด','Each neighborhood photo carries a place name and listing count. The repeated layout gives people the same information to compare before opening an area.']
+   ]},
+ 16:{
+   year:'2020–2021',
+   title:['จัดระบบข้อมูลบนกล่องเครื่องมือช่างให้แยกรุ่นได้จากหน้ากล่อง','A packaging system for comparing power tools'],
+   visual:pack,
+   sections:[
+    [pack,'โจทย์คือทำให้เลื่อยโซ่ เครื่องเป่าลม และเครื่องเชื่อมดูเป็นสินค้าตระกูลเดียวกัน แต่ยังแยกประเภทได้ทันที จึงใช้พื้นที่สีแดงกับขาวเป็นโครงร่วม และให้ภาพเครื่องมือกินพื้นที่ส่วนใหญ่ของหน้ากล่อง','Chainsaws, blowers and welders need to look related without becoming interchangeable. A consistent red and white layout ties the range together, while the largest image identifies the tool.'],
+    ['<div class="pair">'+saw+motor+'</div>','กล่องเลื่อยวางรหัส CS5800 ใกล้ชื่อสินค้า ส่วนกล่องเครื่องเป่าลมเน้นแรงดัน 21V และจำนวนแบตเตอรี่ ข้อมูลที่เด่นจึงเปลี่ยนตามสิ่งที่ลูกค้าใช้เปรียบเทียบในแต่ละหมวด','The saw places CS5800 next to the product name. The blower calls out voltage and battery count. Each box emphasizes specifications that matter for that tool.']
+   ]},
+ 3:{
+   year:'2019',
+   title:['จากตัวละครคณะละครสัตว์สู่กล่องเกม กระดาน และการ์ด','From circus characters to a complete tabletop game'],
+   visual:cards,
+   sections:[
+    [set,'โปรเจกต์จบการศึกษาที่ตีความบาปทั้งเจ็ดเป็นคณะละครสัตว์ ใช้ลายทางและรูปทรงเต็นท์เป็นภาพหลักบนกล่อง เพื่อบอกฉากของเกมตั้งแต่ก่อนเปิดเล่น','A graduation project interpreting the seven deadly sins as a circus troupe. Stripes and a circus tent establish the setting before the box opens.'],
+    [cards,'ตัวละครแต่ละตัวใช้สีประจำตัวและรูปทรงเดียวกันทั้งบนตัวหมากและการ์ด ผู้เล่นจึงจับคู่ตัวหมากบนกระดานกับการ์ดทักษะในมือได้ง่าย','Each character keeps its colors and silhouette across playing pieces and skill cards, helping players match the piece on the board with the card in their hand.']
+   ]},
+ 4:{
+   year:'2021',
+   title:['ศึกษาสีและน้ำหนักฝีแปรงผ่านภาพบุคคลสามภาพ','Three portrait studies in color and brushwork'],
+   visual:'<span class="triptych">'+art.join('')+'</span>',
+   sections:[
+    ['<div class="pair">'+art[0]+art[2]+'</div>','ตัวแบบเดียวกันวาดสองครั้ง ภาพแรกใช้ใบไม้สีเขียวเป็นฉากหลังและวางดอกไม้เหนือใบหน้า อีกภาพถอยออกมาให้เห็นท่าทาง และใช้สีแดงล้อมชุดสีน้ำเงิน','The same sitter, painted twice. One portrait frames her face with leaves and flowers; the other pulls back to show her posture, setting a blue dress against red.'],
+    [art[1],'ภาพแวนโก๊ะใช้รอยแปรงสั้นตามแนวใบหน้าและเครา ตัดสีส้มกับพื้นหลังสีน้ำเงินอมเขียวเพื่อดึงสายตาไปที่แววตา','In the Van Gogh study, short marks follow the contours of the face and beard. Warm orange against blue-green brings the eyes forward.']
+   ]}
+};
+function makeCard(w,asRow){
+ const n=w.pages[0],study=studies[n],c=document.createElement('button');
+ c.className='project p'+n;
+ c.setAttribute('aria-haspopup','dialog');
+ const [ref,x,y,width,height]=w.crop;
+ const visual=study?study.visual:height?framed(n,ref,x,y,width,height,w.name):detail(n,ref,x,y,width,width/1.5,w.name);
+ const blurb=study?study.title:blurbs[n];
+ if(asRow){
+   c.classList.add('row');
+   const isRoof=n==='besser';
+   const desc=isRoof?roofLead():(w[lang]||(blurb?tr(...blurb):''));
+   const when=study?study.year:years[n];
+   c.innerHTML='<span class="thumb">'+(isRoof?pairDevices():visual)+'</span><span class="row-text"><small>'+w.type+(when&&!isRoof?' · '+when:'')+(isRoof?' · APVC BESSER':'')+'</small><strong>'+w.name+'</strong><span class="summary">'+desc+'</span><b>'+tr(isRoof?'ดูกรณีศึกษา':'ดูผลงาน',isRoof?'Read case study':'View project')+icon('arrow')+'</b></span>';
+ }else c.innerHTML='<span class="thumb">'+visual+'</span><span class="caption"><strong>'+w.name+'</strong><small>'+w.type+'</small>'+icon('external')+'</span>';
+ c.onclick=()=>show(w);
+ return c;
+}
+const channel='https://www.tiktok.com/@apvcroofthailand1';
+const clips=[
+ {id:'7592183946763455765',views:'340.3K',date:['ม.ค. 2569','Jan 2026'],bg:'models',tag:['เปิดตัวสินค้า','Product launch'],hook:['มาแล้ว <em>BM760</em><br>ลอนเดียวกับเมทัลชีท','<em>BM760</em> is here:<br>the metal-sheet profile'],title:['เปิดตัวหลังคารุ่น BM760','Launching the BM760 roof']},
+ {id:'7644877822011493653',views:'93.5K',date:['พ.ค. 2569','May 2026'],bg:'roof',tag:['รีวิวงานติดตั้ง','Installation story'],hook:['สกายวอล์คใหม่ กทม.<br>เลือก <em>APVC BESSER</em>','Bangkok’s new skywalk<br>chose <em>APVC BESSER</em>'],title:['งานหลังคาสกายวอล์ค กทม.','Bangkok skywalk roof project']},
+ {id:'7616342821846453524',views:'91.5K',date:['มี.ค. 2569','Mar 2026'],bg:'layers',tag:['โชว์งานติดตั้ง','Installation showcase'],hook:['หลังคาเสียงดัง<br>เวลาฝนตก? <em>เปลี่ยนเลย</em>','Noisy roof<br>when it rains? <em>Fix it</em>'],title:['หลังคาทึบหรือใส มุมไหนก็สวย','Solid or clear roofing, both look good']},
+ {id:'7637078179546549524',views:'46.7K',date:['พ.ค. 2569','May 2026'],bg:'new-compare',tag:['ทดสอบเปรียบเทียบ','Side-by-side test'],hook:['ทดสอบกลางแดดจริง<br><em>เย็นกว่า</em>เมทัลชีท','Real sun test:<br><em>cooler</em> than metal sheet'],title:['ทดสอบความร้อนกลางแดด','Heat test in direct sun']}
+];
+function clipBlock(){
+ const box=document.createElement('div');
+ box.className='videos';
+ box.innerHTML='<div class="videos-head"><div><h3>'+tr('วิดีโอ TikTok ที่คิดและตัดต่อเอง','TikTok videos I concepted and edited')+'</h3><p>'+tr('คลิปจากช่วงที่ดูแลช่อง TikTok ของ APVC BESSER เอง ตั้งแต่คิดคอนเซ็ปต์ ถ่ายทำ จนถึงตัดต่อ','From the period I ran APVC BESSER’s TikTok channel myself, from concept and shooting to editing.')+'</p></div><p class="videos-sum"><strong>572K</strong>'+tr('ยอดชมรวม 4 คลิป','total views, 4 clips')+'</p></div><div class="clips">'+clips.map(c=>'<a class="clip" href="'+channel+'/video/'+c.id+'" target="_blank" rel="noopener"><span class="clip-cover real"><img src="assets/clips/'+c.id+'.webp" alt="'+tr('ปกคลิป','Video cover')+': '+tr(...c.title)+'" decoding="async"><span class="clip-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>'+c.views+' '+tr('วิว','views')+'</span></span><span class="clip-meta"><b>'+tr(...c.title)+'</b><small>'+tr(...c.tag)+' · '+tr(...c.date)+' · '+tr('ดูบน TikTok','Watch on TikTok')+' ↗</small></span></a>').join('')+'</div><p class="videos-note">'+tr('ยอดชม ณ ธันวาคม 2569 · กดที่การ์ดเพื่อดูคลิปบน TikTok','Views as of December 2026. Open a card to watch on TikTok.')+'</p>';
+ return box;
+}
+function renderCards(){
+ const home=category===-1, rest=[15,12,19,20,21,17,5,3,4].map(pick).filter(Boolean);
+ visible=home?featured.concat(rest):works.filter(w=>category===0||w.categories.includes(category));
+ $('#works-title').textContent=home?tr('ผลงานเด่น','Selected work'):tr(groups[category][0],groups[category][1]);
+ $('#browse').hidden=true;
+ $$('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i-1===category)));
+ $('#projects').dataset.mode=home?'featured':'index';
+ if(!home){$('#projects').replaceChildren(...visible.map(w=>makeCard(w,false)));return}
+ const more=document.createElement('div');
+ more.className='more-work';
+ more.innerHTML='<h3>'+tr('ผลงานอื่น ๆ','More work')+'</h3>';
+ const grid=document.createElement('div');
+ grid.className='others';
+ grid.append(...rest.map(w=>makeCard(w,false)));
+ more.append(grid);
+ $('#projects').replaceChildren(...featured.map(w=>makeCard(w,true)),clipBlock(),more);
+}
+$('#browse').onclick=()=>{category=0;renderCards();$('#work').scrollIntoView();$('#filters button:nth-child(2)').focus({preventScroll:true})};
+function language(value){
+  lang=value;
+  document.documentElement.lang=value;
+  names.forEach(([el,th])=>el.textContent=tr(th,el.dataset.en));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)));
+  $('#filters').replaceChildren(...[['งานเด่น','Featured'],...groups].map(([th,en],idx)=>{const i=idx-1;
+    const button=document.createElement('button');
+    button.textContent=tr(th,en);
+    button.onclick=()=>{category=i;renderCards()};
+    return button;
+  }));
+  renderCards();
+}
+$$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
+language('th');
+function show(w){
+  current=w;
+  sequence=visible.includes(w)?visible:works;
+  $('#kind').textContent=w.type+(studies[w.pages[0]]?'  /  '+studies[w.pages[0]].year:'');
+  $('#project-name').textContent=w.name;
+  const study=studies[w.pages[0]];
+  const isRoof=w.pages[0]==='besser';
+  dialog.classList.toggle('roof-case',isRoof);
+  if(isRoof)mountRoof();
+  else $('#study').innerHTML=study?study.sections.map(([image,a,b])=>'<section><p>'+tr(a,b)+'</p>'+image+'</section>').join(''):'';
+  $('#description').hidden=isRoof;
+  $('#description').textContent=tr('แผ่นผลงานต้นฉบับ','Original project sheets');
+  if(!study)$('#study').innerHTML='<p>'+w[lang]+'</p>';
+  $('#gallery').replaceChildren(...(isRoof?['roof','models','calc']:w.pages).map((id,i)=>{
+    const btn=document.createElement('button');
+    btn.className='full';
+    btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-label',tr('ขยายหรือย่อภาพที่ ','Toggle zoom on image ')+(i+1));
+    const img=new Image();
+    img.alt=w.name+' — '+w.type+' ('+(i+1)+'/'+w.pages.length+')';
+    if(isRoof){img.alt=tr(...shots[id]);img.src="assets/besser/"+id+".jpg"}else img.src=src(id);
+    btn.append(img);
+    btn.onclick=e=>{
+      const rect=btn.getBoundingClientRect();
+      const rx=e.detail?(e.clientX-rect.left+btn.scrollLeft)/img.clientWidth:.5;
+      const ry=e.detail?(e.clientY-rect.top+btn.scrollTop)/img.clientHeight:.5;
+      const zoom=btn.classList.toggle('zoomed');
+      btn.setAttribute('aria-pressed',String(zoom));
+      btn.scrollTo(rx*img.clientWidth-btn.clientWidth/2,ry*img.clientHeight-btn.clientHeight/2);
+    };
+    return btn;
+  }));
+  $('.stepper').hidden=w===cover||sequence.length===1;
+  $('#position').textContent=(sequence.indexOf(w)+1)+' / '+sequence.length;
+  if(!dialog.open){dialog.showModal();$('#close-project').focus()}
+  if(w!==cover&&location.hash!=='#project-'+w.pages[0])history.replaceState(null,'','#project-'+w.pages[0]);
+  $('#details').scrollTop=0;
+}
+function step(n){show(sequence[(sequence.indexOf(current)+n+sequence.length)%sequence.length])}
+$('#prev').onclick=()=>step(-1);
+$('#next').onclick=()=>step(1);
+$('#cover').onclick=()=>show(cover);
+$('#close-project').onclick=()=>dialog.close();
+dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+});
+let timer;
+$('#copy-email').onclick=async()=>{
+  const email=$('.email a');
+  let done=false;
+  try{await navigator.clipboard.writeText(email.textContent);done=true}
+  catch{
+    const range=document.createRange();
+    range.selectNodeContents(email);
+    const selection=getSelection();
+    selection.removeAllRanges();selection.addRange(range);
+    try{done=document.execCommand('copy')}catch{}
+    if(done)selection.removeAllRanges();
+  }
+  $('#copied').textContent=done?tr('คัดลอกแล้ว','Copied'):tr('เลือกอีเมลแล้ว กดคัดลอกได้เลย','Email selected. Use Copy.');
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('#copied').textContent='',2400);
+};
+function updateSection(){
+  const mark=window.innerHeight*.32;
+  const key=$('#about').getBoundingClientRect().top<mark||innerHeight+scrollY>=document.documentElement.scrollHeight-1?'about':$('#work').getBoundingClientRect().top<mark?'work':'home';
+  $$('#menu a').forEach(a=>{
+    if(a.hash==='#'+key)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll',updateSection,{passive:true});
+updateSection();
+
+
+function loadProject(){
+ const w=works.find(v=>location.hash==='#project-'+v.pages[0]);
+ if(w) show(w);
+}
+dialog.addEventListener('close',()=>{if(location.hash.startsWith('#project-'))history.replaceState(null,'',location.href.split('#')[0])});
+window.addEventListener('hashchange',loadProject);
+loadProject();
+
+// Local file previews cannot rely on an HTTP download response.
+if(location.protocol==='file:'){
+ const pdf=document.createElement('script');
+ pdf.src='offline-pdf.js';
+ document.head.append(pdf);
+}
