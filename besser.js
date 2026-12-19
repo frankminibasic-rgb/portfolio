@@ -29,7 +29,7 @@ const shots={
 const shot=k=>'<img src="assets/besser/'+k+'.jpg" alt="'+tr(...shots[k])+'">';
 const previewLink=(hash='',label=tr('ดูเว็บไซต์จริง','View live site'))=>'<a class="live" href="'+besser+hash+'" target="_blank" rel="noopener">'+label+icon('external')+'</a>';
 const pairDevices=()=>'<span class="devices"><span class="screen">'+shot('roof')+'</span><span class="phone">'+shot('mobile')+'</span></span>';
-function roofLead(){return tr('รับผิดชอบเว็บไซต์ทั้งโปรเจกต์ ตั้งแต่ตรวจพบปัญหา SEO ของเว็บเดิม วางโครงสร้างเนื้อหา ออกแบบ UX/UI ไปจนถึงพัฒนาเว็บไซต์ และเครื่องคำนวณที่เสนอไอเดียเอง','Owned the website end to end: found the SEO problem on the old site, then planned the content, designed the UX/UI and built the site, including an estimator I proposed myself.')}
+function roofLead(){return tr('ผมสร้างเว็บใหม่ทั้งระบบให้ลูกค้าเทียบหลังคา 3 รุ่น คำนวณจำนวนแผ่นจากขนาดหน้างาน และส่งสเปกให้ทีมขายขอราคาได้ในขั้นตอนเดียวกัน','I rebuilt the website so customers could compare three profiles, estimate sheet quantities and share specifications with sales for a quote.')}
 function spotlight(){
  return '<span class="spotlight"><span class="spot-text"><small>'+tr('เว็บไซต์ · APVC BESSER','Website · APVC BESSER')+'</small><strong>BESSER Roof</strong><span>'+tr('ออกแบบและพัฒนาเว็บไซต์ใหม่ทั้งหมดหลังพบปัญหา SEO ของเว็บเดิม พร้อมเครื่องคำนวณจำนวนแผ่นหลังคาที่ช่วยให้ลูกค้าเลือกสินค้าและประเมินงานได้เอง','A complete website redesign after an SEO audit, with a three-model comparison and a roof sheet estimator that lets customers size their own projects.')+'</span><b>'+tr('ดูกรณีศึกษา','Read case study')+icon('arrow')+'</b></span>'+pairDevices()+'</span>';
 }
@@ -39,21 +39,61 @@ function roofSection(index,visual){
 }
 function mountRoof(){
  const intro='<div class="case-links">'+previewLink()+'<a class="paper-link" href="BESSER-Roof.pdf" target="_blank" rel="noopener">'+tr('เปิดกรณีศึกษา PDF','Case study PDF (Thai)')+icon('external')+'</a></div>';
- const toggle='<div class="measure"><div class="choices" role="group" aria-label="ความกว้าง / Width">'+[6,9].map(n=>'<button data-width="'+n+'" aria-pressed="'+(n===6)+'">'+tr('กว้าง '+n+' ม.',n+' m wide')+'</button>').join('')+'<strong id="amount" aria-live="polite"></strong></div><div id="proof"></div><small>'+tr('ภาพจากเว็บจริง เมื่อเลือก BML ทรงจั่ว ความยาวตามลาด 3 ม. ตัวเลขเป็นค่าประเมินในตัวอย่างนี้','Screen examples from the live estimator for BML, gable roof, 3 m slope length. Figures are illustrative estimates.')+'</small>'+previewLink('#estimator',tr('ลองเครื่องคำนวณบนเว็บไซต์','Try the live estimator'))+'</div>';
+ const toggle='<div class="measure"><h4>'+tr('ลองเปลี่ยนความกว้างของหลังคา','Try a different roof width')+'</h4><div class="choices" role="group" aria-label="ความกว้าง / Width">'+[6,9].map(n=>'<button data-width="'+n+'" aria-pressed="'+(n===6)+'">'+tr('กว้าง '+n+' ม.',n+' m wide')+'</button>').join('')+'<strong id="amount" aria-live="polite"></strong></div><div id="proof"></div><small>'+tr('ตัวอย่างจากเว็บจริง · รุ่น BML ทรงจั่ว ความยาวตามลาด 3 ม.','Screen examples from the live estimator for BML, gable roof, 3 m slope length. Figures are illustrative estimates.')+'</small>'+previewLink('#estimator',tr('ลองเครื่องคำนวณบนเว็บไซต์','Try the live estimator'))+'</div>';
  const redesignText=[
 'เริ่มจากตรวจ SEO ของเว็บไซต์เดิมบน Google Sites และพบว่าถูกปิดการจัดทำดัชนี หน้าเว็บจึงไม่ขึ้นบน Google หลังแก้ปัญหานี้แล้ว จึงเสนอและลงมือออกแบบพัฒนาเว็บไซต์ใหม่ทั้งหมด',
 'โปรเจกต์นี้รวมหลายทักษะไว้ในงานเดียว ทั้งการวางโครงสร้างข้อมูล การออกแบบ UX/UI การออกแบบสำหรับมือถือ และการพัฒนาเว็บไซต์'
 ];
 const compareVisual='<div class="compare-grid"><figure><figcaption>ก่อนปรับ · Google Sites</figcaption><img src="assets/besser/old-compare.jpg" alt="หน้าเว็บไซต์เดิมบน Google Sites"><a href="https://sites.google.com/view/apvcroof/" target="_blank" rel="noopener">เปิดเว็บเดิม ↗</a></figure><figure><figcaption>หลังปรับ · เว็บไซต์ใหม่</figcaption><img src="assets/besser/new-compare.jpg" alt="หน้าแรกเว็บไซต์ BESSER Roof ที่ออกแบบใหม่"><a href="'+besser+'" target="_blank" rel="noopener">เปิดเว็บใหม่ ↗</a></figure></div>';
 window.redesignText=redesignText;window.compareVisual=compareVisual;
-const comparison='<section class="roof-part"><h3>'+tr('จากปัญหา SEO สู่เว็บไซต์ใหม่','From an SEO issue to a complete redesign')+'</h3><p>'+tr(redesignText[0],'I started with an SEO check of the old Google Sites website and found it was blocked from indexing, so it never appeared on Google. After fixing that, I proposed and built a completely new site.')+'</p><p>'+tr(redesignText[1],'The project brings several skills together: information architecture, UX/UI design, mobile layout and front-end development.')+'</p>'+compareVisual+'<p class="scan-note">'+tr('ผลการตรวจและการแก้ไข SEO อ้างอิงจากการดำเนินงานในโปรเจกต์นี้ ยังไม่ได้แนบรายงานการจัดทำดัชนีหรืออันดับการค้นหาหลังปรับปรุง','SEO findings and fixes are as carried out in this project. Post-launch indexing and ranking reports are not attached.')+'</p></section>';
-
- $('#study').innerHTML=intro+comparison+roofSection(0,'<p>'+tr('หน้าแรกบนคอมพิวเตอร์และมือถือ','Desktop and mobile homepage.')+'</p>'+pairDevices())+roofSection(1,'<div class="layer-diagram">'+shot('layers')+'</div>')+roofSection(2,shot('models'))+roofSection(3,toggle)+roofSection(4,'<div class="mobiles">'+shot('mobile')+shot('mobile-calc')+'</div>');
+const part=(n,title,copy,visual)=>'<section class="roof-part chapter"><div class="chapter-copy"><span class="index-no">'+n+'</span><div><h3>'+title+'</h3><p>'+copy+'</p></div></div>'+visual+'</section>';
+ const opening='<section class="re-open"><h3>'+tr('จากเว็บแนะนำสินค้า สู่เครื่องมือเลือกหลังคา','From product catalog to roof selection tool')+'</h3>'+intro+'</section>';
+ const notes={
+ compare:[tr('รวมเบอร์โทร QR Code และจุดขายไว้ในแบนเนอร์ ลูกค้าต้องอ่านภาพเพื่อหาช่องทางติดต่อ','The banner combines benefits, a phone number and a QR code.'),tr('ลูกค้ากดขอราคา ขอตัวอย่าง คำนวณแผ่น หรือนัดดูหน้างานได้จากหน้าแรก','Visitors can request a quote, ask for samples, estimate sheets or book a site visit from the homepage.')],
+ models:[tr('ภาพสเปกแสดงทีละรุ่น ลูกค้าต้องจำตัวเลขไว้เทียบกับรุ่นอื่น','Specifications are shown one model at a time, so readers need to remember values.'),tr('ลูกค้าเทียบหน้ากว้างใช้งานได้ในแถวเดียว แล้วกดคำนวณต่อจากรุ่นที่เลือก','Buyers can compare effective widths in one row and open the estimator for their chosen profile.')]
+ };
+ const pair=(key,th,en)=>'<div class="compare-grid">'+['old','new'].map((side,i)=>'<figure><figcaption>'+[tr('เว็บเดิม · Google Sites','Original · Google Sites'),tr('เว็บใหม่ · BESSER Roof','Redesign · BESSER Roof')][i]+'</figcaption><img src="assets/besser/'+side+'-'+key+'.jpg" alt="'+tr(th[i],en[i])+'"><span class="difference">'+notes[key][i]+'</span></figure>').join('')+'</div>';
+ const modelsPair=pair('models',['สเปกรุ่น BML','ตารางเทียบสามรุ่น'],['BML details','Three models']);
+ $('#study').innerHTML=fullComparison()+opening+
+ '<section class="chapter re-first">'+modelsPair+'</section>'+
+ part('01',tr('เครื่องคำนวณที่ผมริเริ่มเอง','The estimator I proposed and built'),tr('ผมเสนอและพัฒนาเครื่องมือนี้ขึ้นใหม่ พร้อมออกแบบภาพบอกแนววัดให้ลูกค้ากรอกขนาดเอง ตัวอย่างหลังคาทรงจั่วกว้าง 6 เมตร ใช้รุ่น BML ฝั่งละ 6 แผ่น รวม 12 แผ่น เมื่อเพิ่มความกว้างเป็น 9 เมตร ผลจะเปลี่ยนเป็น 18 แผ่น','I proposed, designed and built this tool. Switch from 6 to 9 meters below to compare the estimated sheet counts.'),toggle)+
+ part('02',tr('อธิบายวัสดุ 5 ชั้นด้วยภาพ','Explaining five layers in one illustration'),tr('ผมใช้ภาพแยกชั้นวัสดุและใส่หมายเลขคู่กับคำอธิบาย เพื่อให้เห็นว่าฉนวนอยู่ตรงไหนและแต่ละชั้นทำหน้าที่อะไร','I paired a numbered diagram with short explanations to show the insulation and the role of each layer.'),'<div class="layer-diagram">'+shot('layers')+'</div>')+
+ part('03',tr('ติดต่อทีมขายได้ระหว่างดูสเปก','Contacting sales on mobile'),tr('หลังคำนวณ ลูกค้าคัดลอกสเปกไปส่งทาง LINE เพื่อขอราคาได้ ผมวางปุ่มโทรและ LINE ไว้ด้านล่างจอ จึงติดต่อทีมขายได้โดยไม่ต้องเลื่อนกลับไปหาเบอร์โทร','I kept call and LINE actions at the bottom of the mobile screen so customers could ask questions while reviewing specifications.'),'<div class="mobiles">'+shot('mobile')+shot('mobile-calc')+'</div>')+
+ part('04',tr('แก้ปัญหาที่ทำให้ค้นหาเว็บเดิมไม่เจอ','Removing an indexing restriction'),tr('ตอนตรวจ SEO ผมพบว่าเว็บเดิมปิดการจัดทำดัชนีไว้ ผมจึงแก้การตั้งค่าให้ Google สามารถนำหน้าเว็บไปจัดทำดัชนีได้','My SEO review identified an indexing restriction. I changed the setting to allow indexing.'),'');
+ wireComparison($('#study .whole'));
+ function enableZoom(img){
+  const btn=document.createElement('button');
+  btn.className='full inline-shot';
+  btn.setAttribute('aria-pressed','false');
+  btn.setAttribute('aria-label',tr('ขยายหรือย่อภาพ ','Toggle zoom ')+img.alt);
+  img.replaceWith(btn);
+  btn.append(img);
+  btn.onclick=()=>{const active=btn.classList.toggle('zoomed');btn.setAttribute('aria-pressed',String(active));btn.scrollTo(0,0)};
+ }
+ $$('#study .chapter img').forEach(enableZoom);
  function measure(width){
   $$('.choices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.width===width)));
-  $('#proof').innerHTML=shot('measure'+width);
+  $('#proof').innerHTML=shot('measure'+width);enableZoom($('#proof img'));
   $('#amount').textContent=width==='6'?tr('12 แผ่น','12 sheets'):tr('18 แผ่น','18 sheets');
  }
  $$('.choices button').forEach(b=>b.onclick=()=>measure(b.dataset.width));
  measure('6');
+}
+
+function fullComparison(){
+ return '<div class="whole"><div class="whole-tools"><strong>'+tr('เปรียบเทียบเว็บเต็มหน้า','Full website comparison')+'</strong><label><input type="checkbox" checked> '+tr('เลื่อนพร้อมกัน','Sync scrolling')+'</label><button type="button" class="reset-full">'+tr('กลับด้านบน','Top')+' ↑</button></div><div class="whole-grid">'+['original-site.html','full-new.jpg'].map((file,i)=>{const label=i?tr('เว็บใหม่','Redesign'):tr('เว็บเดิม','Original');return '<div><div class="whole-label">'+label+'<a href="assets/besser/'+file+'" target="_blank" rel="noopener">'+tr('ขยาย','Open')+' ↗</a></div><div class="whole-scroll" tabindex="0" aria-label="'+label+'">'+(i?'<img width="1440" height="13969" src="assets/besser/full-new.jpg" alt="'+label+'">':Array.from({length:8},(_,n)=>'<img width="1440" height="'+(n===7?5390:8000)+'" src="assets/besser/old-page-'+(n*8000)+'.jpg" alt="'+label+' '+(n+1)+'/8">').join(''))+'</div></div>'}).join('')+'</div></div>'
+}
+function wireComparison(root){
+ const panes=[...root.querySelectorAll('.whole-scroll')],sync=root.querySelector('input');
+ const track=document.createElement('div');
+ track.className='dual-track';
+ const grid=root.querySelector('.whole-grid');
+ grid.before(track);track.append(grid);
+ track.classList.add('linked');
+ root.querySelector('.reset-full').onclick=()=>{track.scrollTop=0;panes.forEach(p=>p.scrollTop=0)};
+ sync.onchange=()=>{
+ const pos=sync.checked?Math.max(...panes.map(p=>p.scrollTop)):track.scrollTop;
+ track.classList.toggle('linked',sync.checked);
+ if(sync.checked)track.scrollTop=pos;else panes.forEach(p=>p.scrollTop=pos);
+ };
 }

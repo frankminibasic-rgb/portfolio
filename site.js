@@ -42,7 +42,20 @@ const studies={
  7:{
    year:'2022–2023',
    title:['ค้นหาบ้านและคอนโดจากงบประมาณหรือทำเล','Finding a home by budget or neighborhood'],
-   visual:'<span class="window">'+home+'</span>',
+   visual:'<span class="window"><img src="assets/zmy/live-home.webp" alt="ZmyHome" decoding="async"></span>',
+   custom(){
+    const im=(n,alt)=>'<img class="shot" src="assets/zmy/'+n+'.webp" alt="'+alt+'" decoding="async">';
+    const ad=n=>'<img src="assets/zmy/'+n+'.webp" alt="'+tr('โฆษณา Facebook ZmyHome','ZmyHome Facebook ad')+'" decoding="async">';
+    const part=(h,p,v)=>'<section class="case-part"><h3>'+h+'</h3><p>'+p+'</p>'+v+'</section>';
+    const sec=this.sections;
+    const live='<div class="live-pair"><span class="browser"><i></i>'+im('live-home',tr('หน้าแรก zmyhome.com บนคอมพิวเตอร์','zmyhome.com homepage on desktop'))+'</span><span class="handset">'+im('live-mobile',tr('หน้าแรก zmyhome.com บนมือถือ','zmyhome.com homepage on mobile'))+'</span></div>';
+    return '<p class="case-lead">'+pick(7)[lang]+'</p><div class="case-links"><a class="live" href="https://zmyhome.com" target="_blank" rel="noopener">'+tr('ดูเว็บไซต์จริง','View live site')+icon('external')+'</a><span class="live-note">'+tr('ภาพหน้าจอจากเว็บไซต์จริง ธ.ค. 2569','Screenshots from the live site, Dec 2026')+'</span></div>'
+     +part(tr('ค้นหาได้ทั้งจากชื่อโครงการและงบประมาณ','Search by project name or by budget'),tr(sec[0][1],sec[0][2]),live)
+     +part(tr('การ์ดทำเลที่เทียบกันได้','Neighbourhood cards built for comparison'),tr(sec[1][1],sec[1][2]),im('live-areas',tr('การ์ดทำเลยอดนิยมบนเว็บไซต์จริง','Popular neighbourhood cards on the live site')))
+     +part(tr('ใช้ระบบการ์ดเดียวกันทั้งหน้า','One card system across the page'),tr('ส่วนคอนโดใกล้รถไฟฟ้าและประกาศล่าสุดใช้โครงการ์ดชุดเดียวกับการ์ดทำเล ผู้ใช้จึงอ่านทั้งหน้าได้คุ้นตาและหาข้อมูลที่ต้องการได้เร็ว','Condos near transit and the latest listings reuse the neighbourhood card structure, so the whole page reads consistently and information is quick to find.'),im('live-listings',tr('คอนโดใกล้รถไฟฟ้าและประกาศล่าสุดบนเว็บไซต์จริง','Condos near transit and latest listings on the live site')))
+     +part(tr('โฆษณา Facebook ภาษาภาพเดียวกับเว็บไซต์','Facebook ads in the same visual language'),tr('ออกแบบโฆษณาต่อเนื่องหลายแคมเปญ ทั้งโปรโมชันฝากขายและฝากเช่า แพ็กเกจสำหรับเอเจนต์ และโพสต์ช่วงเทศกาล โดยใช้สีส้ม โลโก้ และคาแรกเตอร์ชุดเดียวกับเว็บไซต์','Designed ads across many campaigns, from sale and rental promotions to agent packages and seasonal posts, using the same orange, logo and characters as the website.'),
+       '<div class="ad-grid two">'+ad('ad-l1')+ad('ad-l2')+'</div><div class="ad-grid three">'+[1,2,3,4,5,6].map(i=>ad('ad-s'+i)).join('')+'</div><div class="ad-grid two">'+ad('ad-t1')+ad('ad-t2')+'</div>');
+   },
    sections:[
     [search,'โจทย์คือผู้ใช้มีสองแบบ บางคนมีชื่อโครงการในใจ บางคนรู้เพียงงบประมาณ จึงวางช่องค้นหาชื่อโครงการไว้กลางหน้า และออกแบบทางลัดตามงบไว้ด้านล่าง เช่น เช่าคอนโดไม่เกิน 10,000 บาทต่อเดือน หรือซื้อบ้านเดี่ยวไม่เกิน 5 ล้านบาท','Some visitors arrive with a development in mind; others only know their budget. Project and location search sit above a row of price shortcuts, giving both a starting point.'],
     [areas,'สำหรับผู้ที่ยังไม่ได้เลือกทำเล ออกแบบการ์ดย่านให้มีภาพ ชื่อย่าน และจำนวนประกาศในรูปแบบเดียวกัน เพื่อให้เปรียบเทียบได้ก่อนคลิกดูรายละเอียด','Each neighborhood photo carries a place name and listing count. The repeated layout gives people the same information to compare before opening an area.']
@@ -86,6 +99,13 @@ function makeCard(w,asRow){
    const when=study?study.year:years[n];
    c.innerHTML='<span class="thumb">'+(isRoof?pairDevices():visual)+'</span><span class="row-text"><small>'+w.type+(when&&!isRoof?' · '+when:'')+(isRoof?' · APVC BESSER':'')+'</small><strong>'+w.name+'</strong><span class="summary">'+desc+'</span><b>'+tr(isRoof?'ดูกรณีศึกษา':'ดูผลงาน',isRoof?'Read case study':'View project')+icon('arrow')+'</b></span>';
  }else c.innerHTML='<span class="thumb">'+visual+'</span><span class="caption"><strong>'+w.name+'</strong><small>'+w.type+'</small>'+icon('external')+'</span>';
+ if(n==='besser'&&asRow){
+ const box=document.createElement('article');
+ box.id='besser-redesign';box.className='project pbesser';
+ box.innerHTML='<div class="re-title"><strong>BESSER Roof</strong><span>'+roofLead()+'</span></div>'+fullComparison();
+ wireComparison(box.querySelector('.whole'));
+ c.className='re-go';c.innerHTML=tr('ดูแนวคิดและเครื่องคำนวณ','Explore the case study')+icon('arrow');c.onclick=()=>show(w);box.append(c);return box;
+ }
  c.onclick=()=>show(w);
  return c;
 }
@@ -135,6 +155,10 @@ function language(value){
 }
 $$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
 language('th');
+function euroxGallery(){
+  const cards=euroxAds.map(a=>'<figure class="ad-card'+(a.wide?' wide':'')+'"><img src="assets/eurox/'+a.file+'" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"><figcaption><strong>'+tr(a.titleTh,a.titleEn)+'</strong><span>'+tr(a.descTh,a.descEn)+'</span></figcaption></figure>').join('');
+  return '<section class="ads"><h3>'+tr('แยกชิ้นงานโฆษณา 6 ชิ้น','Six ads from the campaign')+'</h3><p>'+tr('โฆษณาชุดตรุษจีน SUPER SALE ปี 2021 แยกเป็นภาพเดี่ยว พร้อมข้อเสนอและราคาของแต่ละชิ้น','The 2021 Chinese New Year SUPER SALE ads, separated into single images with each offer and price.')+'</p><div class="ad-grid">'+cards+'</div></section>';
+}
 function show(w){
   current=w;
   sequence=visible.includes(w)?visible:works;
@@ -142,13 +166,16 @@ function show(w){
   $('#project-name').textContent=w.name;
   const study=studies[w.pages[0]];
   const isRoof=w.pages[0]==='besser';
+  const custom=!isRoof&&study&&study.custom;
   dialog.classList.toggle('roof-case',isRoof);
+  dialog.classList.toggle('custom-case',!!custom);
   if(isRoof)mountRoof();
+  else if(custom)$('#study').innerHTML=study.custom();
   else $('#study').innerHTML=study?study.sections.map(([image,a,b])=>'<section><p>'+tr(a,b)+'</p>'+image+'</section>').join(''):'';
-  $('#description').hidden=isRoof;
+  $('#description').hidden=isRoof||!!custom;
   $('#description').textContent=tr('แผ่นผลงานต้นฉบับ','Original project sheets');
-  if(!study)$('#study').innerHTML='<p>'+w[lang]+'</p>';
-  $('#gallery').replaceChildren(...(isRoof?['roof','models','calc']:w.pages).map((id,i)=>{
+  if(!study)$('#study').innerHTML='<p>'+w[lang]+'</p>'+(w.pages[0]===6?euroxGallery():'');
+  $('#gallery').replaceChildren(...(custom||isRoof?[]:w.pages).map((id,i)=>{
     const btn=document.createElement('button');
     btn.className='full';
     btn.setAttribute('aria-pressed','false');
