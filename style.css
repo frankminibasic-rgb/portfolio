@@ -506,7 +506,7 @@ dialog.roof-case{width:min(1090px,95vw);background:#fffcf5}
 .roof-case .compare-grid figure:last-child figcaption{color:#124b7a}
 .roof-case .chapter:has(.compare-grid){padding-block:26px}
 
-#besser-redesign{display:block;width:100%;text-align:left;background:#f0e8d8;padding:3.5%;border-radius:12px;color:#322719;scroll-margin-top:90px}
+
 .re-title,.re-pics{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .re-title strong{font-size:clamp(34px,4.4vw,68px);letter-spacing:-.055em;line-height:1.12}
 .re-title>span{font-size:17px;line-height:1.7}
@@ -524,7 +524,7 @@ dialog.roof-case{width:min(1090px,95vw);background:#fffcf5}
 .roof-case .re-first{border-bottom:1px solid #cdc4b3}
 .re-first .compare-grid{margin:0}
 .re-first img{display:block;width:100%}
-@media(max-width:760px){.re-title,.re-pics{grid-template-columns:1fr;gap:14px}#besser-redesign{padding:18px}.re-title>span,.re-pics>span>span,.re-go{font-size:15px}.re-open{display:block}.re-open .case-links{margin-top:14px}.re-go{padding:11px 14px}.re-pics{margin:18px 0}}
+@media(max-width:760px){.re-title,.re-pics{grid-template-columns:1fr;gap:14px}.re-title>span,.re-pics>span>span,.re-go{font-size:15px}.re-open{display:block}.re-open .case-links{margin-top:14px}.re-go{padding:11px 14px}.re-pics{margin:18px 0}}
 
 .whole{width:100%;margin:18px auto;color:#342b20}
 .whole-tools,.whole-label{display:flex;align-items:center;gap:16px;font-size:14px;padding:10px 0}
@@ -541,8 +541,8 @@ dialog.roof-case{width:min(1680px,98vw);max-height:96dvh}
 .roof-case #study>.whole{width:108%;margin:0 -4% 24px}
 .roof-case .whole-scroll{height:calc(96dvh - 255px);min-height:260px}
 .roof-case #study>.chapter,.roof-case #study>.re-open{max-width:980px;margin-inline:auto}
-#besser-redesign{cursor:default}
-@media(max-width:720px){.whole-tools{flex-wrap:wrap;gap:8px 14px;font-size:12px}.whole-tools strong{width:100%;font-size:17px}.whole-label{padding:8px 5px;font-size:13px;gap:2px}.whole-label a{font-size:11px}.whole-scroll{height:52dvh}.roof-case .whole-scroll{height:calc(96dvh - 275px)}#besser-redesign{padding:12px}}
+
+@media(max-width:720px){.whole-tools{flex-wrap:wrap;gap:8px 14px;font-size:12px}.whole-tools strong{width:100%;font-size:17px}.whole-label{padding:8px 5px;font-size:13px;gap:2px}.whole-label a{font-size:11px}.whole-scroll{height:52dvh}.roof-case .whole-scroll{height:calc(96dvh - 275px)}}
 
 .dual-track.linked{max-height:62dvh;overflow:auto;scrollbar-width:thin}
 .roof-case .dual-track.linked{max-height:calc(96dvh - 218px)}
@@ -556,18 +556,35 @@ html[lang=en] .dual-track.linked .whole-grid>div:after{content:'End of page'}
 .dual-track.linked{container-type:size;height:62dvh}
 .dual-track.linked .whole-grid>div:last-child{position:sticky;top:calc(100cqh - 484.98cqw - 112px)}
 
-/* EUROX campaign: six single ads with captions */
-.ads{margin:34px 0 6px;border-top:1px solid var(--line);padding-top:26px}
-.ads h3{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
-#study .ads>p{margin:10px 0 24px;color:var(--soft);font-size:15px;line-height:1.75;max-width:100%}
-.ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:28px 20px;align-items:start}
-.ad-card{margin:0;min-width:0}
-.ad-card.wide{grid-column:1/-1}
-.ad-card img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 26px -16px #3a2a1599}
-.ad-card figcaption{padding:12px 2px 0}
-.ad-card strong{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
-.ad-card span{display:block;margin-top:5px;font-size:14px;line-height:1.7;color:var(--soft);font-weight:450}
+/* EUROX campaign ads: equal square thumbnails, click to enlarge */
+.ads{margin:26px 0 12px;border-top:1px solid var(--line);padding-top:24px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ad-card{display:grid;place-items:center;aspect-ratio:1;margin:0;min-width:0;padding:8px;border:1px solid #ddd3bf;border-radius:8px;background:#f3eee2;overflow:hidden;cursor:zoom-in;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ad-card img{width:100%;height:100%;object-fit:contain;border-radius:4px}
+.ad-card:hover,.ad-card:focus-visible{transform:translateY(-2px);border-color:#c9b688;box-shadow:0 10px 22px -12px #3a2a15aa}
 @media(max-width:560px){
- .ad-grid{grid-template-columns:minmax(0,1fr);gap:24px}
- .ad-card.wide{grid-column:auto}
+ .ad-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .ad-card{padding:5px;border-radius:6px}
 }
+@media(max-width:340px){
+ .ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Enlarged ad viewer (nested dialog, sits above the project dialog) */
+.ad-viewer{width:auto!important;max-width:94vw!important;max-height:92dvh!important;background:transparent!important;padding:0!important;overflow:visible;cursor:zoom-out}
+.ad-viewer::backdrop{background:#18130df2}
+.ad-viewer[open]{display:block}
+.ad-viewer img{display:block;max-width:92vw;max-height:86dvh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px #000a}
+.ad-viewer button{position:fixed;top:16px;right:16px;width:44px;height:44px;border:1px solid #fff5;border-radius:50%;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ad-viewer button:hover{background:#ffffff40}
+
+.design-first{display:grid;grid-template-columns:42% 53%;align-items:center;gap:5%;padding:12px 0 38px;border-bottom:1px solid #c6b89e}
+.design-first strong{font-size:clamp(34px,4vw,64px);line-height:1.1;letter-spacing:-.055em}
+.design-first p{margin:18px 0 24px;font-size:17px;line-height:1.8}
+.design-stage{margin:24px auto 0;max-width:980px;overflow:hidden;background:#ede1cd;border-radius:10px}
+.design-stage img{display:block;width:100%;height:auto;aspect-ratio:2.15;object-fit:cover;object-position:right}
+.re-first h3{margin:0 0 22px}
+@media(max-width:760px){.design-first{grid-template-columns:100%;gap:22px;padding:10px 0 24px}.design-first p{font-size:16px}.design-stage img{aspect-ratio:1.25}}
+
+.design-stage{position:relative}.design-stage>div{position:absolute;left:5%;width:39%;top:50%;transform:translateY(-50%)}.design-stage strong{font-size:clamp(23px,2vw,32px)}#study .design-stage p{margin:10px 0 0;line-height:1.75}@media(max-width:760px){.design-stage>div{position:static;transform:none;padding:18px;width:auto}}
+
+#besser-redesign{scroll-margin-top:98px}

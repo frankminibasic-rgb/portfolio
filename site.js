@@ -99,13 +99,7 @@ function makeCard(w,asRow){
    const when=study?study.year:years[n];
    c.innerHTML='<span class="thumb">'+(isRoof?pairDevices():visual)+'</span><span class="row-text"><small>'+w.type+(when&&!isRoof?' · '+when:'')+(isRoof?' · APVC BESSER':'')+'</small><strong>'+w.name+'</strong><span class="summary">'+desc+'</span><b>'+tr(isRoof?'ดูกรณีศึกษา':'ดูผลงาน',isRoof?'Read case study':'View project')+icon('arrow')+'</b></span>';
  }else c.innerHTML='<span class="thumb">'+visual+'</span><span class="caption"><strong>'+w.name+'</strong><small>'+w.type+'</small>'+icon('external')+'</span>';
- if(n==='besser'&&asRow){
- const box=document.createElement('article');
- box.id='besser-redesign';box.className='project pbesser';
- box.innerHTML='<div class="re-title"><strong>BESSER Roof</strong><span>'+roofLead()+'</span></div>'+fullComparison();
- wireComparison(box.querySelector('.whole'));
- c.className='re-go';c.innerHTML=tr('ดูแนวคิดและเครื่องคำนวณ','Explore the case study')+icon('arrow');c.onclick=()=>show(w);box.append(c);return box;
- }
+ if(n==='besser'&&asRow)c.id='besser-redesign';
  c.onclick=()=>show(w);
  return c;
 }
@@ -156,9 +150,26 @@ function language(value){
 $$('.lang button').forEach(b=>b.onclick=()=>language(b.lang));
 language('th');
 function euroxGallery(){
-  const cards=euroxAds.map(a=>'<figure class="ad-card'+(a.wide?' wide':'')+'"><img src="assets/eurox/'+a.file+'" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"><figcaption><strong>'+tr(a.titleTh,a.titleEn)+'</strong><span>'+tr(a.descTh,a.descEn)+'</span></figcaption></figure>').join('');
-  return '<section class="ads"><h3>'+tr('แยกชิ้นงานโฆษณา 6 ชิ้น','Six ads from the campaign')+'</h3><p>'+tr('โฆษณาชุดตรุษจีน SUPER SALE ปี 2021 แยกเป็นภาพเดี่ยว พร้อมข้อเสนอและราคาของแต่ละชิ้น','The 2021 Chinese New Year SUPER SALE ads, separated into single images with each offer and price.')+'</p><div class="ad-grid">'+cards+'</div></section>';
+  const cards=euroxAds.map((a,i)=>'<button type="button" class="ad-card" data-ad="'+i+'" aria-haspopup="dialog"><img src="assets/eurox/'+a.file+'" width="'+a.w+'" height="'+a.h+'" alt="'+tr(a.altTh,a.altEn)+'" loading="lazy"></button>').join('');
+  return '<section class="ads" aria-label="'+tr('โฆษณาแคมเปญ EUROX','EUROX campaign ads')+'"><div class="ad-grid">'+cards+'</div></section>';
 }
+let adViewer;
+function openAd(i){
+  const a=euroxAds[i];
+  if(!a)return;
+  if(!adViewer){
+    adViewer=document.createElement('dialog');
+    adViewer.className='ad-viewer';
+    adViewer.innerHTML='<img alt=""><button type="button" aria-label="ปิด / Close"><svg aria-hidden="true"><use href="#close"/></svg></button>';
+    adViewer.addEventListener('click',e=>{if(e.target===adViewer||e.target.closest('button'))adViewer.close()});
+    document.body.append(adViewer);
+  }
+  const img=adViewer.querySelector('img');
+  img.src='assets/eurox/'+a.file;img.width=a.w;img.height=a.h;img.alt=tr(a.altTh,a.altEn);
+  adViewer.setAttribute('aria-label',tr('ภาพโฆษณา EUROX','EUROX ad'));
+  adViewer.showModal();
+}
+document.addEventListener('click',e=>{const card=e.target.closest&&e.target.closest('.ad-card');if(card)openAd(+card.dataset.ad)});
 function show(w){
   current=w;
   sequence=visible.includes(w)?visible:works;
@@ -172,10 +183,10 @@ function show(w){
   if(isRoof)mountRoof();
   else if(custom)$('#study').innerHTML=study.custom();
   else $('#study').innerHTML=study?study.sections.map(([image,a,b])=>'<section><p>'+tr(a,b)+'</p>'+image+'</section>').join(''):'';
-  $('#description').hidden=isRoof||!!custom;
+  $('#description').hidden=isRoof||!!custom||w.pages[0]===6;
   $('#description').textContent=tr('แผ่นผลงานต้นฉบับ','Original project sheets');
   if(!study)$('#study').innerHTML='<p>'+w[lang]+'</p>'+(w.pages[0]===6?euroxGallery():'');
-  $('#gallery').replaceChildren(...(custom||isRoof?[]:w.pages).map((id,i)=>{
+  $('#gallery').replaceChildren(...(custom||isRoof||w.pages[0]===6?[]:w.pages).map((id,i)=>{
     const btn=document.createElement('button');
     btn.className='full';
     btn.setAttribute('aria-pressed','false');
