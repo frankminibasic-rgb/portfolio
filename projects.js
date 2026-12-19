@@ -78,6 +78,10 @@ const cover = { name:'Portfolio', type:'Cover Illustration', pages:[1],
 // Individual ads cropped from the EUROX sheets: website banners (6.webp),
 // Facebook ads (8.webp) and Chinese New Year SUPER SALE (9.webp).
 const euroxAds = [
+  { file:'drill-12v.jpg', w:1040, h:1040, altTh:'สว่านกระแทกไร้สาย 12V', altEn:'12V cordless impact drill' },
+  { file:'redking-f50.jpg', w:1040, h:1040, altTh:'ปืนยิงตะปู RedKING F50 พร้อมเซฟตี้ไกปืน', altEn:'RedKING F50 nail gun with trigger safety' },
+  { file:'redking-f30.jpg', w:1040, h:1040, altTh:'ปืนยิงตะปู RedKING XP F30', altEn:'RedKING XP F30 nail gun' },
+  { file:'pita-tg112.jpg', w:1200, h:1200, altTh:'กาพ่นสี PITA TG-112', altEn:'PITA TG-112 spray gun' },
   { file:'banner-01-coupon-3.webp', w:1257, h:525, wide:true,
     altTh:'แบนเนอร์เว็บไซต์ EUROX คูปองส่วนลด 3% เมื่อซื้อครบ 500 บาท',
     altEn:'EUROX website banner: 3% discount coupon on purchases from ฿500' },
