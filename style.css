@@ -649,3 +649,8 @@ html[lang=en] .dual-track.linked .whole-grid>div:after{content:'End of page'}
 .ad-grid.passes{grid-template-columns:1fr 1.5fr}
 .passes .ad-card:first-child{grid-row:span 2}
 @media(max-width:620px){.brand-picker button{display:block;font-size:13px}.brand-picker img{display:block;width:100%;margin-bottom:7px}.ad-grid.passes{grid-template-columns:1fr}}
+
+.thumb>.mesa-cover{grid-template-columns:3fr 2fr;grid-template-rows:repeat(2,minmax(0,1fr));background:#102443}
+.thumb>.mesa-cover img:first-child{object-fit:contain}
+.ad-grid.lineup{grid-template-columns:1.51fr 1fr}
+.lineup .ad-card:first-child{grid-row:span 2}

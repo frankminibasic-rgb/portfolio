@@ -86,7 +86,7 @@ const studies={
    ]}
 };
 function mesaCover(){
- return '<span class="ad-cover"><img src="assets/camp/thumb/early.webp" alt=""><img src="assets/justme/thumb/zom.webp" alt=""><img src="assets/justme/thumb/seafood.webp" alt=""></span>';
+ return '<span class="ad-cover mesa-cover"><img src="assets/camp/thumb/lineup.webp" alt=""><img src="assets/justme/thumb/zom.webp" alt=""><img src="assets/justme/thumb/seafood.webp" alt=""></span>';
 }
 const euroxCover=()=>'<span class="ad-cover">'+['kv-01-steel-z-drill.webp','kv-05-belt-compressors.webp','campaign-5.webp'].map(f=>{const a=euroxArchive.find(x=>x.file===f);return '<img src="assets/eurox/thumb/'+f+'.webp" alt="'+(a?tr(a.altTh,a.altEn):'EUROX')+'" decoding="async">'}).join('')+'</span>';
 function makeCard(w,asRow){
@@ -167,7 +167,7 @@ function mesaGallery(){
  const tabs=Object.entries(mesaBrands).map(([id,b])=>`<button type="button" data-brand="${id}" aria-pressed="${id===brand}"><img src="assets/${id}/thumb/${b.ads[0].file}" alt=""><span>${b.title}<small>${b.ads.length} ${tr('ภาพ','images')}</small></span></button>`).join('');
  return '<div class="brand-picker">'+tabs+'</div><p>'+tr(...selected.desc)+'</p><section class="ads" aria-label="'+selected.title+'">'+selected.groups.map(key=>{
  const cards=selected.ads.map((a,i)=>a.group===key?`<button type="button" class="ad-card" data-ad="${i}" aria-haspopup="dialog"><img src="assets/${brand}/thumb/${a.file}" width="${a.w}" height="${a.h}" alt="${tr(a.altTh,a.altEn)}" loading="lazy"></button>`:'').filter(Boolean);
- const layout=key==='admission'?'passes':cards.length===4?'four':cards.length===2?'two':'trio';
+ const layout=key==='poster'?'lineup':key==='admission'?'passes':cards.length===4?'four':cards.length===2?'two':'trio';
  return `<div class="ad-set"><h4><span>${tr(...adChannels[key])}</span><i></i><small>${cards.length} ${tr('ภาพ','images')}</small></h4><div class="ad-grid ${layout}">${cards.join('')}</div></div>`;
  }).join('')+'</section>';
 }

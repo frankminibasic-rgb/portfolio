@@ -288,6 +288,7 @@ const justMeAds = [
 ];
 
 const campAds = [
+  {"file":"lineup.webp","w":1087,"h":1447,"altTh":"โปสเตอร์รวมศิลปิน รวมพลคนแคมป์ 1–3 พฤศจิกายน 2567","altEn":"Camping Club Thailand Festival lineup, 1–3 November 2024","group":"poster"},
   {"file":"early.webp","w":1200,"h":1200,"altTh":"โปสเตอร์ Early Bird สองวันสุดท้าย","altEn":"Early Bird countdown poster","group":"poster"},
   {"file":"extend.webp","w":1202,"h":1200,"altTh":"ประกาศขยายเวลาลงทะเบียน","altEn":"Registration extension","group":"poster"},
   {"file":"agenda.webp","w":1200,"h":1557,"altTh":"กำหนดการและตารางคอนเสิร์ต","altEn":"Event schedule and concert lineup","group":"admission"},
